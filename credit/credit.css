@@ -1,0 +1,105 @@
+:root{--width:66rem;--header:1rem;--blue:#214b78;--navy:#112943}
+.report-header{border-bottom:1px solid var(--rule)}
+.report-header .nav{height:4.65rem}
+.report-header a span{margin-right:.28rem}
+.opening{margin:clamp(2.1rem,4.4vw,3.65rem) 0 2rem}
+.eyebrow{color:var(--blue);font:700 .84rem/1.4 DM,Arial,sans-serif;text-transform:uppercase;letter-spacing:.085em}
+.eyebrow span{margin-inline:.38em}
+h1{font-size:clamp(2.2rem,5vw,4.1rem);margin:.72rem 0 .9rem;letter-spacing:-.059em}
+.opening p:last-child{max-width:46rem;font-size:clamp(1rem,1.5vw,1.14rem);line-height:1.52}
+h2{font-size:clamp(1.35rem,2vw,1.65rem);letter-spacing:-.042em}
+h3{font-size:1.3rem;letter-spacing:-.03em}
+.scenario,.report-section{display:grid;grid-template-columns:35% minmax(0,1fr);gap:6%}
+.scenario{font-variant-numeric:tabular-nums;align-items:stretch}
+.controls{align-self:center}
+.presets{display:flex;border-radius:.65rem;background:#f1f3f5;margin:1.2rem 0 1.1rem;padding:.26rem}
+.presets button{flex:1;border-radius:.48rem;font-size:.91rem;padding:.42rem .15rem}
+.presets button[aria-pressed=true]{background:var(--navy);color:#fff}
+.presets button:where(:hover,:focus-visible){background:#fff}
+.control,.meta,.chart-heading,.bar-label,.comparison,.sources li,.report-links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 .5rem}
+.control{font-size:.92rem}
+.control+.control{margin-top:.75rem}
+output{font:700 1rem DM,Arial,sans-serif;color:var(--blue)}
+input[type=range]{--fill:40%;appearance:none;display:block;height:1.7rem;width:100%;margin:0;cursor:pointer;background:linear-gradient(to right,var(--blue) var(--fill),#e1e6eb var(--fill)) center / 100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:1rem;height:1rem;border-radius:50%;background:var(--blue);border:2px solid white;box-shadow:0 0 0 1px var(--blue)}
+input[type=range]::-moz-range-thumb{width:.78rem;height:.78rem;border-radius:50%;background:var(--blue);border:2px solid white;box-shadow:0 0 0 1px var(--blue)}
+input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:.2rem}
+.meta{font-size:.82rem;color:var(--muted);margin-top:.55rem}
+.meta button{text-decoration:underline;text-underline-offset:.2rem;color:var(--ink);padding:.25rem 0}
+.chart{--limit:60%;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.6rem,3vw,2.55rem);background:var(--navy);color:white;border-radius:1rem}
+.chart p,.comparison,#floor-key{color:#c5d4e5;font-size:.865rem}
+.chart p{margin-top:.4rem}
+#floor-key{display:flex;align-items:center;gap:.55rem}
+#floor-key::before{content:'';height:.95rem;border-left:2px dashed #fff}
+.bar-row{--bar:#87decf;margin-top:1.55rem}
+.bar-row.below{--bar:#f8c481}
+.bar-label strong{color:white;font-size:1.75rem;letter-spacing:-.035em;line-height:1.2}
+.track{height:.95rem;background:#314962;position:relative;border-radius:.2rem;margin:.63rem 0}
+.track::after{content:'';border-left:2px dashed #fff;position:absolute;left:var(--limit);top:-.29rem;bottom:-.29rem}
+.track>div{background:var(--bar);height:100%;border-radius:.2rem;transition:width .18s ease}
+.comparison span:last-child{color:var(--bar)}
+.report-section{border-top:1px solid var(--rule);margin:3.1rem 0;padding-top:2.75rem;align-items:start;scroll-margin-top:1.25rem}
+.section-label p,.sources span{font-size:.88rem;color:var(--muted);margin-top:.3rem}
+.section-label a{display:inline-block;margin-top:.76rem;font-size:.875rem}
+.reading{min-width:0}
+.reading p{margin-top:.8rem;text-wrap:pretty}
+.reading h3{font-size:1.3rem;line-height:1.32;text-wrap:balance}
+#decision{font-size:clamp(1.35rem,2.1vw,1.62rem);letter-spacing:-.037em}
+table{margin:0 0 2rem}
+caption{color:var(--ink);font:700 1.1rem DM,Arial,sans-serif;letter-spacing:-.025em;margin:0 0 .85rem}
+td,thead th{white-space:nowrap}
+th,td{padding:.58rem .64rem}
+tr>*:first-child{width:52%}
+#scenario-rows tr:nth-last-child(2){color:var(--blue);font-family:DM,Arial,sans-serif}
+details{border-bottom:1px solid var(--rule);padding-bottom:1rem}
+details+details{padding-top:1rem}
+summary{cursor:pointer;font:700 1.1rem/1.6 DM,Arial,sans-serif;list-style:none;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';float:right;margin-right:.2rem}
+details[open] summary::after{content:'−'}
+details table{margin:1rem 0}
+.sources{padding:0;list-style:none;margin:1.8rem 0}
+.sources li{margin-top:.85rem}
+.sources a{text-decoration:underline;text-decoration-color:#b3bfc8;text-underline-offset:3px;font-size:.94rem}
+.sources span{margin:0}
+.report-links{justify-content:start;gap:.8rem 1.65rem}
+.report-links a,.report-links button{font-size:.94rem}
+@media(max-width:960px){
+  .scenario,.report-section{grid-template-columns:40% minmax(0,1fr);gap:4%}
+  .chart-heading{row-gap:.4rem}
+  .report-section{grid-template-columns:30% minmax(0,1fr)}
+  .chart{padding:1.4rem}
+}
+@media(max-width:760px){
+  .report-header .nav{height:4rem}
+  .report-header .subtle-link{font-size:.85rem}
+  .scenario,.report-section{grid-template-columns:1fr;gap:1.4rem}
+  .opening{margin-bottom:1.65rem}
+  .control+.control{margin-top:.55rem}
+  .presets{margin:.85rem 0}
+  .meta{margin-top:.15rem}
+  .report-section{margin:2.15rem 0;padding-top:1.85rem}
+  .chart{border-radius:.85rem;padding:1.35rem 1.2rem}
+  .chart p,.comparison,#floor-key{font-size:.81rem}
+  .bar-label strong{font-size:1.42rem}
+  .bar-label h3{font-size:1.15rem}
+  .bar-row{margin-top:1.28rem}
+  .reading h3{font-size:1.19rem}
+  table{font-size:.86rem}
+  th,td{padding:.56rem .28rem}
+  tr>*:first-child{width:46%}
+}
+@media(max-width:380px){
+  .chart{padding:1.12rem .9rem}
+  .comparison{font-size:.75rem}
+  .control{font-size:.85rem}
+  table{font-size:.81rem}
+  .reading summary{font-size:1rem}
+}
+@media print{
+  .report-header,.presets,.meta,.report-links,input[type=range],footer{display:none}
+  .chart{print-color-adjust:exact}
+  .report-section,.scenario,table{break-inside:avoid}
+  .opening{margin:1.2rem 0}
+  .report-section{padding-top:1.5rem;margin:1.5rem 0}
+}

@@ -83,7 +83,7 @@ img{display:block;max-width:100%;height:auto}
 .tools,time,.note{font-size:.885rem;color:var(--muted);white-space:nowrap}
 .project{display:flex;flex-direction:column}
 .project>p{flex-grow:1;text-wrap:pretty;font-size:1rem;line-height:1.57}
-.project>p strong{display:block;margin-bottom:.42rem;font-size:1.08rem;line-height:1.38;letter-spacing:-.022em}
+.project>p strong,.credit-feature p strong{display:block;margin-bottom:.42rem;font-size:1.08rem;line-height:1.38;letter-spacing:-.022em}
 .text-links{gap:1.4rem;margin-top:1.12rem;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:32% 1fr;gap:5%}
 .split h2{margin-top:-.25rem;text-wrap:balance}
@@ -176,7 +176,7 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .socials a:hover{color:#000;transform:translateY(-2px)}
   .subtle-link:hover,.text-links a:hover{color:#000;border-color:currentColor}
   .project-cover:hover img{transform:translateY(-2%)}
-  .project h3 a:hover,.email-row>a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+  .project h3 a:hover,.credit-feature h3 a:hover,.email-row>a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 }
 @media(max-width:1020px){
   :root{--gutter:5.6vw;--header:4.8rem}
@@ -314,4 +314,22 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::after{transition:none!important}
+}
+
+.credit-feature{display:grid;grid-template-columns:calc((100% - 3.4rem)/3) 1fr;gap:1.7rem;align-items:center;padding-bottom:2rem;border-bottom:1px solid var(--rule);margin-bottom:2rem}
+.credit-feature .project-caption{margin:0 0 .78rem}
+.credit-feature .project-cover{background:#dce7f1}
+.credit-feature p:not(.tools){line-height:1.57;text-wrap:pretty;max-width:42rem}
+.credit-feature .text-links{margin-top:.9rem;gap:.6rem 1.32rem}
+.credit-feature .text-links a{font-size:.922rem}
+@media(max-width:1090px){
+  .credit-feature{grid-template-columns:calc((100% - 2.2rem)/3) 1fr;gap:1.1rem}
+}
+@media(min-width:761px) and (max-width:900px){
+  .credit-feature{grid-template-columns:42% 1fr;align-items:start;gap:1.65rem}
+}
+@media(max-width:760px){
+  .credit-feature{grid-template-columns:1fr;gap:1.2rem;border:0;padding:0;margin-bottom:2.65rem}
+  .credit-feature .project-caption{margin:0 0 .65rem}
+  .credit-feature .tools{white-space:normal}
 }

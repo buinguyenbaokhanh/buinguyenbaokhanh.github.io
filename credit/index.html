@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corporate credit analysis · Coca-Cola vs PepsiCo | Khanh Bui</title>
+  <meta name="description" content="Test how higher refinancing costs and currency movements affect interest coverage at Coca-Cola and PepsiCo using their FY2025 financial statements.">
+  <link rel="canonical" href="https://buinguyenbaokhanh.github.io/credit/">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../style.css?v=credit1">
+  <link rel="stylesheet" href="credit.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to analysis</a>
+  <header class="report-header">
+    <div class="wrap nav">
+      <a href="../" class="brand" aria-label="Khanh Bui, home"><img src="../assets/mark.svg" width="38" height="28" alt="">Khanh Bui</a>
+      <a class="subtle-link" href="../#projects"><span aria-hidden="true">←</span> All projects</a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="opening">
+      <p class="eyebrow">Corporate credit <span>·</span> FY2025</p>
+      <h1>Coca-Cola vs PepsiCo</h1>
+      <p>Which borrower has more room to absorb higher refinancing costs and a drop in the dollar value of overseas profits?</p>
+    </div>
+
+    <section class="scenario" aria-labelledby="scenario-title">
+      <div class="controls">
+        <h2 id="scenario-title">Stress test</h2>
+        <div class="presets" role="group" aria-label="Rate and currency scenarios">
+          <button type="button" data-preset="reported" aria-pressed="false">Reported</button>
+          <button type="button" data-preset="stress" aria-pressed="true">Stress</button>
+          <button type="button" data-preset="severe" aria-pressed="false">Severe</button>
+        </div>
+        <div class="control">
+          <label for="spread">Refinancing rate increase</label><output for="spread" id="spread-value">+200 bp</output>
+          <input id="spread" type="range" min="0" max="500" value="200" step="25">
+        </div>
+        <div class="control">
+          <label for="fx">FX loss on overseas profit</label><output for="fx" id="fx-value">10%</output>
+          <input id="fx" type="range" min="0" max="25" value="10" step="1">
+        </div>
+        <div class="control">
+          <label for="floor">Minimum interest coverage</label><output for="floor" id="floor-value">6.00×</output>
+          <input id="floor" type="range" min="4" max="9" value="6" step="0.25">
+        </div>
+        <div class="meta"><span>100 bp = 1 percentage point</span><button type="button" id="reset">Reset</button></div>
+      </div>
+      <div class="chart" aria-labelledby="chart-title">
+        <div class="chart-heading"><h2 id="chart-title">Interest coverage</h2><span id="floor-key">6.00× minimum</span></div>
+        <p>Operating profit divided by gross interest expense</p>
+        <div class="bar-row">
+          <div class="bar-label"><h3>Coca-Cola</h3><strong id="ko-cover">7.51×</strong></div>
+          <div class="track" aria-hidden="true"><div id="ko-bar" style="width:75.14%"></div></div>
+          <div class="comparison"><span id="ko-reported">Reported 8.32×</span><span id="ko-gap">1.51× above minimum</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><h3>PepsiCo</h3><strong id="pep-cover">5.56×</strong></div>
+          <div class="track" aria-hidden="true"><div id="pep-bar" style="width:55.57%"></div></div>
+          <div class="comparison"><span id="pep-reported">Reported 6.25×</span><span id="pep-gap">0.44× below minimum</span></div>
+        </div>
+      </div>
+    </section>
+    <noscript><p>The figures above show the default stress case. Enable JavaScript to change assumptions and view the full tables.</p></noscript>
+
+    <section class="report-section" id="memo" aria-labelledby="memo-title">
+      <div class="section-label">
+        <h2 id="memo-title">Credit memo</h2>
+        <p id="terms">Refinancing +200 bp · FX loss 10%</p>
+        <a class="subtle-link" href="#scenario-title">Change assumptions</a>
+      </div>
+      <div class="reading">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="decision">Advance Coca-Cola for review. Request a refinancing plan from PepsiCo.</h3>
+          <p id="reason">At a 6.00× minimum, Coca-Cola could absorb another $434m in annual interest. PepsiCo would need to cut annual interest by $146m to meet the same minimum.</p>
+        </div>
+        <p>PepsiCo had $6.86bn due within a year, more than double Coca-Cola’s $3.37bn. The same rate increase therefore costs PepsiCo twice as much. Coca-Cola is more sensitive to currency movements in this model because 60% of its sales came from outside the US, compared with 44% for PepsiCo.</p>
+        <p>This is an illustrative lending decision. The minimum is hypothetical. Before approving a loan, check the repayment schedule, available credit lines, currency hedges and actual loan covenants.</p>
+      </div>
+    </section>
+    <section class="report-section" aria-labelledby="numbers-title">
+      <div class="section-label"><h2 id="numbers-title">Financial comparison</h2><p>US$ millions unless shown</p></div>
+      <div class="reading">
+        <table>
+          <caption>Under the selected assumptions</caption>
+          <thead><tr><th scope="col">Annual figures</th><th scope="col">Coca-Cola</th><th scope="col">PepsiCo</th></tr></thead>
+          <tbody id="scenario-rows"></tbody>
+        </table>
+        <table>
+          <caption>FY2025 baseline</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Coca-Cola</th><th scope="col">PepsiCo</th></tr></thead>
+          <tbody id="base-rows"></tbody>
+        </table>
+        <h3>Why cash flow alone is misleading</h3>
+        <p>PepsiCo generated $7.67bn after capital spending, compared with $5.30bn at Coca-Cola. Coca-Cola’s operating cash flow included $6.07bn of its final fairlife acquisition payment. Excluding that one payment would lift its figure to $11.37bn and reverse the ranking. The table keeps the actual cash outflow.</p>
+        <p>Coca-Cola also had $1.46 of current assets per dollar of current liabilities, against $0.85 for PepsiCo. For PepsiCo, the next question is whether customer receipts arrive before suppliers need paying.</p>
+      </div>
+    </section>
+    <section class="report-section" id="method" aria-labelledby="method-title">
+      <div class="section-label"><h2 id="method-title">Model &amp; sources</h2><p>FY2025 annual filings</p></div>
+      <div class="reading">
+        <details>
+          <summary>How the stress test works</summary>
+          <p><strong>Refinancing.</strong> Assume all short-term debt, including current maturities, rolls over on day one for a full year. Add the debt balance times the increase in basis points divided by 10,000 to reported gross interest expense. Other debt and cash yields stay unchanged.</p>
+          <p><strong>Currency.</strong> Estimate overseas profit using the share of revenue earned outside the US. Reduce only that portion of operating profit by the chosen percentage. Regional margins, natural offsets and currency hedges could change the actual impact.</p>
+          <p><strong>Coverage.</strong> Divide adjusted operating profit by adjusted gross interest expense. Annual interest headroom equals adjusted profit divided by the chosen minimum, less adjusted interest. A negative value is the reduction in annual interest needed to meet the minimum. Decisions use unrounded amounts.</p>
+          <p><strong>Credit review.</strong> Borrowers that meet the minimum move to further review. The others need a funding plan. The cash flow and balance sheet figures inform that judgement and stay fixed across scenarios.</p>
+          <p><strong>Baseline.</strong> The current ratio divides current assets by current liabilities. Net debt adds current and long-term debt and deducts cash, cash equivalents and short-term investments. Cash after capex subtracts capital spending from operating cash flow, excluding asset sale proceeds for comparability.</p>
+        </details>
+        <details>
+          <summary>Financial statement inputs</summary>
+          <table>
+            <caption>Reported figures in US$ millions</caption>
+            <thead><tr><th scope="col">FY2025</th><th scope="col">Coca-Cola</th><th scope="col">PepsiCo</th></tr></thead>
+            <tbody id="input-rows"></tbody>
+          </table>
+          <p class="note">Coca-Cola’s current debt combines $1,551m in loans and notes payable with $1,822m in current maturities. PepsiCo reports the combined amount. Gross interest for PepsiCo comes from its return on invested capital reconciliation.</p>
+        </details>
+        <ul class="sources">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm" target="_blank" rel="noopener">Coca-Cola · FY2025 Form 10-K</a> <span>31 Dec 2025 · pp. 61–64, 116</span></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm" target="_blank" rel="noopener">PepsiCo · FY2025 Form 10-K</a> <span>27 Dec 2025 · pp. 51, 57–61, 68</span></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm" target="_blank" rel="noopener">Coca-Cola · fairlife cash flow reconciliation</a> <span>FY2025 results · p. 29</span></li>
+        </ul>
+        <div class="report-links">
+          <a class="subtle-link" href="https://github.com/buinguyenbaokhanh/buinguyenbaokhanh.github.io/tree/main/credit" target="_blank" rel="noopener">View model on GitHub</a>
+          <button class="subtle-link" type="button" id="download">Download scenario CSV</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Bui Nguyen Bao Khanh</span><a href="../#projects">All projects</a></footer>
+</body>
+</html>
