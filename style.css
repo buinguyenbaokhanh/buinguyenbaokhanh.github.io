@@ -36,7 +36,7 @@ img{display:block;max-width:100%;height:auto}
 .nav{height:var(--header);display:flex;align-items:center;gap:clamp(1.8rem,3vw,3rem)}
 .brand{display:inline-flex;align-items:center;gap:.8rem;font-size:1.35rem;letter-spacing:-.05em;margin-right:auto;white-space:nowrap}
 .brand img{width:2.2rem}
-.nav nav,.hero-links,.socials,.button,.heading,.project-caption,.role-title,.text-links,.email-row,footer,.case-actions{display:flex;align-items:center}
+.nav nav,.hero-links,.socials,.button,.heading,.role-title,.text-links,.email-row,footer,.case-actions{display:flex;align-items:center}
 .nav nav{gap:clamp(1.4rem,2.65vw,2.6rem);font-size:.96rem;color:#33363b}
 .nav nav a,footer a{position:relative;transition:color .2s}
 .nav nav a::after,footer a::after{content:"";background:currentColor;position:absolute;inset:auto 0 -3px;height:1px;transform:scaleX(0);transform-origin:left;transition:transform .22s var(--ease)}
@@ -64,7 +64,7 @@ img{display:block;max-width:100%;height:auto}
 .section,footer{border-top:1px solid var(--rule)}
 .section{padding:clamp(3rem,5.3vw,5.1rem) 0}
 #projects{padding-top:clamp(2.6rem,3.8vw,3.6rem)}
-.heading,.project-caption,.role-title,footer,.dialog-top{justify-content:space-between;gap:1rem}
+.heading,.role-title,footer,.dialog-top{justify-content:space-between;gap:1rem}
 .heading{margin-bottom:2rem}
 .subtle-link,.text-links a{font-size:.94rem;line-height:1.6;border-bottom:1px solid #bbbdc0;transition:border-color .2s,color .2s;white-space:nowrap}
 .subtle-link{color:#4f545b}
@@ -74,12 +74,16 @@ img{display:block;max-width:100%;height:auto}
 .project-cover.quant{background:#d4e7e3}
 .project-cover.ml{background:#e8e3f2}
 .project-cover img{width:88.5%;position:absolute;left:5.75%;top:11.6%;border-radius:.5rem .5rem 0 0;box-shadow:0 12px 28px #182b3d29;transition:transform .45s var(--ease)}
-.project-caption{display:block;margin:1.34rem 0 .83rem}
+.project-caption{display:grid;align-items:center;grid-template-columns:1fr auto;gap:.27rem .55rem;margin:1.34rem 0 .83rem}
 .project-caption h3{font-size:clamp(1.25rem,1.82vw,1.55rem)}
-.tools{margin-top:.27rem}
+.source-link{display:grid;place-items:center;width:2.5rem;height:2.5rem;margin:-.5rem -.5rem -.5rem 0;color:var(--muted);transition:color .2s}
+.source-link:is(:hover,:focus-visible){color:var(--ink)}
+.source-link .icon{width:1.3rem;height:1.3rem}
+.tools{grid-column:1/-1}
 .tools,time,.note{font-size:.885rem;color:var(--muted);white-space:nowrap}
 .project{display:flex;flex-direction:column}
 .project>p{flex-grow:1;text-wrap:pretty;font-size:1rem;line-height:1.57}
+.project>p strong{display:block;margin-bottom:.42rem;font-size:1.08rem;line-height:1.38;letter-spacing:-.022em}
 .text-links{gap:1.4rem;margin-top:1.12rem;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:32% 1fr;gap:5%}
 .split h2{margin-top:-.25rem;text-wrap:balance}
@@ -181,8 +185,6 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .intro-copy{padding:0}
   .nav{gap:1.7rem}
   .project-grid{gap:1.5rem}
-  .project-caption{display:block}
-  .tools{margin-top:.28rem}
   .split{grid-template-columns:28% 1fr;gap:5%}
   .photos{gap:1.25rem .8rem}
 }
@@ -197,7 +199,7 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .nav,.nav nav{gap:1.3rem}
   .nav nav{font-size:.925rem}
   .project-grid{gap:1.1rem}
-  .metrics{grid-template-columns:1.4fr 1fr}
+  .metrics{grid-template-columns:1.15fr 1fr}
   .metrics dt{font-size:.84rem}
   .project .text-links{gap:.6rem 1rem}
   .project .text-links a{font-size:.875rem}
