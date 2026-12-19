@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+<title id="title">Classification accuracy by model</title>
+<desc id="desc">Random forest 98.32%, logistic regression 98.18%, CNN 88.99%, LSTM 60.19%.</desc>
+<rect width="1200" height="600" fill="#211e35"/>
+<g font-family="Arial, sans-serif" fill="#fbfaff">
+<path d="M56 55h50" stroke="#c0a8ff" stroke-width="6"/>
+<text x="123" y="63" font-size="21" font-weight="bold" letter-spacing="1.4" fill="#c9b9ff">MACHINE LEARNING</text>
+<text x="1144" y="63" text-anchor="end" font-size="21" fill="#d3cfe6">NUS · IT1244</text>
+<text x="55" y="143" font-size="61" letter-spacing="-2">Classification accuracy</text>
+<path d="M56 181h1088" stroke="#514b69" stroke-width="2"/>
+<text x="56" y="250" font-size="29" fill="#e6e2f4">Random forest</text><rect x="346" y="225" width="648" height="30" rx="5" fill="#3b3753"/><rect x="346" y="225" width="637.114" height="30" rx="5" fill="#bda4ff"/><text x="1144" y="250" font-size="31" font-weight="bold" text-anchor="end">98.32%</text>
+<text x="56" y="325" font-size="29" fill="#e6e2f4">Logistic regression</text><rect x="346" y="300" width="648" height="30" rx="5" fill="#3b3753"/><rect x="346" y="300" width="636.206" height="30" rx="5" fill="#a094df"/><text x="1144" y="325" font-size="31" font-weight="bold" text-anchor="end">98.18%</text>
+<text x="56" y="400" font-size="29" fill="#e6e2f4">CNN</text><rect x="346" y="375" width="648" height="30" rx="5" fill="#3b3753"/><rect x="346" y="375" width="576.655" height="30" rx="5" fill="#9684ca"/><text x="1144" y="400" font-size="31" font-weight="bold" text-anchor="end">88.99%</text>
+<text x="56" y="475" font-size="29" fill="#e6e2f4">LSTM</text><rect x="346" y="450" width="648" height="30" rx="5" fill="#3b3753"/><rect x="346" y="450" width="390.031" height="30" rx="5" fill="#8878b9"/><text x="1144" y="475" font-size="31" font-weight="bold" text-anchor="end">60.19%</text>
+<g fill="#c5bfdc" font-size="21" text-anchor="middle"><text x="346" y="533">0%</text><text x="670" y="533">50%</text><text x="994" y="533">100%</text></g></g></svg>

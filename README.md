@@ -8,6 +8,15 @@ I study Data Science & Analytics and Quantitative Finance at the National Univer
 
 - [HexCall](https://buinguyenbaokhanh.github.io/#hexcall) helps Teamfight Tactics players compare lineups based on the items and champions they already have.
 - [Momentum research](https://buinguyenbaokhanh.github.io/#momentum) tests how trading costs and rebalancing frequency affect a long–short equity strategy.
+- [Sequence classification](https://buinguyenbaokhanh.github.io/#classification) compares four machine learning models from a team project at NUS.
+
+[Explore the interactive momentum report](https://buinguyenbaokhanh.github.io/momentum.html) to compare trading assumptions, switch between growth and drawdown, and inspect each rebalance.
+
+## Credits
+
+- Project previews come from [HexCall](https://github.com/buinguyenbaokhanh/hexcall) and [Quantitative Momentum](https://github.com/buinguyenbaokhanh/Quantitative-Momentum-Project). The [research report](https://github.com/buinguyenbaokhanh/Quantitative-Momentum-Project/blob/8159adf2e9ba4c2ff92e0afab904c8421c325c76/results/report.html) retains its original data and calculations with presentation changes for this site.
+- The accuracy chart uses Table 1 of our [IT1244 team report](https://github.com/buinguyenbaokhanh/IT1244_Team20_Project/blob/main/IT1244_Team20_Project.pdf).
+- The assistant music directors’ photo and ensemble photo are from [Limelight Musicals](https://limelight-musicals.com/). The [production page](https://limelight-musicals.com/shows/the-projection-2026/) lists the music credits.
 
 ## Running locally
 

@@ -18,9 +18,11 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin', e => {
   if (!e.target.closest('.site-header')) toggleMenu(false);
 });
-matchMedia('(max-width: 760px)').addEventListener('change', () => toggleMenu(false));
-const studies = [...document.querySelectorAll('dialog')];
+matchMedia('(max-width: 900px)').addEventListener('change', () => toggleMenu(false));
+const viewer = document.querySelector('#viewer');
+const studies = [...document.querySelectorAll('dialog:not(#viewer)')];
 function readLocation() {
+  if (viewer.open) viewer.close();
   const desired = studies.find(d => '#' + d.id === location.hash);
   for (const d of studies) {
     if (d.open && d !== desired) d.close();
@@ -31,7 +33,7 @@ function readLocation() {
   }
 }
 function dismiss(d) {
-  if (history.state?.caseStudy) {
+  if (history.state?.caseStudy === d.id) {
     history.back();
   } else {
     history.replaceState(null, '', '#projects');
@@ -75,4 +77,40 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
     statusMessage.textContent = 'Email selected for copying';
   }
   clearMessage = setTimeout(() => {statusMessage.textContent = '';}, 2800);
+});
+
+
+// The same viewer works above a case study or on the main page.
+const frame = viewer.querySelector('.view-window');
+const zoom = document.querySelector('#zoom-image');
+const photo = zoom.querySelector('img');
+const label = document.querySelector('#preview-title');
+function setZoom(active) {
+  zoom.setAttribute('aria-pressed', String(active));
+  zoom.setAttribute('aria-label', active ? 'Zoom out' : 'Zoom in');
+  frame.classList.toggle('zoomed', active);
+}
+document.querySelectorAll('.enlarge').forEach(trigger => {
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.addEventListener('click', () => {
+    const source = trigger.querySelector('img');
+    setZoom(false);
+    photo.src = source.currentSrc || source.src;
+    photo.alt = source.alt;
+    label.textContent = source.alt;
+    viewer.showModal();
+    frame.scrollTo(0,0);
+  });
+});
+zoom.addEventListener('click', event => {
+  const rect = photo.getBoundingClientRect();
+  const x = event.detail ? (event.clientX - rect.left) / rect.width : .5;
+  const y = event.detail ? (event.clientY - rect.top) / rect.height : .5;
+  setZoom(!frame.classList.contains('zoomed'));
+  frame.scrollLeft = x * photo.clientWidth - frame.clientWidth / 2;
+  frame.scrollTop = y * photo.clientHeight - frame.clientHeight / 2;
+});
+viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => {
+  if (event.target === frame || event.target === viewer) viewer.close();
 });

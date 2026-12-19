@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Khanh Bui | Data Science &amp; Quantitative Finance</title>
-  <meta name="description" content="Bui Nguyen Bao Khanh studies Data Science &amp; Analytics and Quantitative Finance at NUS. Explore HexCall, his equity research and his work in the performing arts.">
+  <title>Khanh Bui | Data Science, Quantitative Finance &amp; Software</title>
+  <meta name="description" content="Bui Nguyen Bao Khanh studies Data Science &amp; Analytics and Quantitative Finance at NUS. Explore his software, research, machine learning projects and work in musical theatre.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Khanh Bui | Portfolio">
   <meta property="og:description" content="From game analytics to equity research. Selected projects and leadership experience at the National University of Singapore.">
+  <link rel="canonical" href="https://buinguyenbaokhanh.github.io/">
+  <meta property="og:url" content="https://buinguyenbaokhanh.github.io/">
+  <meta property="og:image" content="https://buinguyenbaokhanh.github.io/assets/khanh.png">
+  <meta property="og:image:alt" content="Khanh Bui">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/DMSans_700Bold.woff" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -15,6 +19,9 @@
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H4Q3 3 3 4V9 M15 3h5q1 0 1 1v5 M21 15v5q0 1-1 1h-5 M9 21H4q-1 0-1-1v-5"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6M7 10h6M10 7v6"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2.3" y="4.5" width="19.4" height="15" rx="2.7"/><path d="m3.4 6 7.4 5.6a2 2 0 0 0 2.4 0L20.6 6"/>
     </symbol>
@@ -36,8 +43,9 @@
       <a class="brand" href="#top" aria-label="Khanh Bui, home"><img src="assets/mark.svg" width="38" height="28" alt="">Khanh Bui</a>
       <nav aria-label="Main navigation" id="navigation">
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
+        <a href="#experience">Leadership</a>
+        <a href="#about">Education</a>
+        <a href="#beyond">Beyond work</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="button resume" href="Bui_Nguyen_Bao_Khanh_CV.pdf" target="_blank" rel="noopener" aria-label="View résumé, PDF"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Résumé</a>
@@ -47,9 +55,13 @@
   <main id="main">
     <section class="wrap intro" aria-labelledby="name">
       <div class="intro-copy">
-        <div class="status"><span></span>Open to internships from May 2027</div>
+        <div class="status">
+          <span class="available">Open to internships from May 2027</span>
+          <span class="location"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Singapore</span>
+        </div>
         <h1 id="name">Hi, I’m Khanh.</h1>
-        <p>I study <strong>Data Science &amp; Analytics</strong> and <strong>Quantitative Finance</strong> at the National University of Singapore. I build tools to test trading strategies and help players make decisions in competitive games.</p>
+        <p>I’m a Year 3 student at NUS studying <strong>Data Science &amp; Analytics</strong> and <strong>Quantitative Finance</strong>, specialising in Operations Research.</p>
+        <p>I build software and test trading strategies. Outside class, I co-founded a musical theatre group that now has 70 members.</p>
         <div class="hero-links">
           <a class="button action" href="#projects">View projects</a>
           <div class="socials">
@@ -69,69 +81,112 @@
       </div>
       <div class="project-grid">
         <article class="project">
-          <a class="project-cover hex" href="#hexcall" aria-label="Read the HexCall case study"><img src="assets/hexcall.png" alt="HexCall ranking Teamfight Tactics lineups by patch and region" width="1440" height="960"></a>
+          <button type="button" class="project-cover hex enlarge" aria-label="Enlarge HexCall screenshot">
+            <img src="assets/hexcall.png" alt="HexCall’s Teamfight Tactics rankings with item choices, placements and sample sizes" width="1440" height="960">
+            <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
           <div class="project-caption">
             <h3><a href="#hexcall">HexCall</a></h3>
             <p class="tools">Python · SQLite · React</p>
           </div>
-          <p>I built a Teamfight Tactics advisor that starts with the items a player already has and suggests lineups they can still build.</p>
-          <div class="text-links"><a href="#hexcall">Read case study</a><a href="https://buinguyenbaokhanh.github.io/hexcall/" target="_blank" rel="noopener">Live site</a></div>
+          <p>I built a Teamfight Tactics advisor that recommends lineups based on the items and champions a player already owns.</p>
+          <dl class="metrics">
+            <div><dt>Player boards, patch 19.1</dt><dd>129,016</dd></div>
+            <div><dt>Regions</dt><dd>3</dd></div>
+          </dl>
+          <div class="text-links"><a href="#hexcall" aria-label="Read case study on HexCall">Read case study</a><a href="https://buinguyenbaokhanh.github.io/hexcall/" target="_blank" rel="noopener">Live site</a></div>
         </article>
         <article class="project">
-          <a class="project-cover quant" href="#momentum" aria-label="Read the momentum case study"><img src="assets/momentum.png" alt="Long–short momentum backtest comparing growth with and without costs" width="1280" height="640"></a>
+          <button type="button" class="project-cover quant enlarge" aria-label="Enlarge momentum chart">
+            <img src="assets/momentum.png" alt="Long–short momentum backtest comparing growth with and without costs from 2015 to 2024" width="1280" height="640">
+            <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
           <div class="project-caption">
             <h3><a href="#momentum">Momentum research</a></h3>
             <p class="tools">Python · pandas · NumPy</p>
           </div>
-          <p>I tested a long–short strategy on 42 US stocks. Rebalancing monthly instead of daily cut simulated annual turnover by 80%.</p>
-          <div class="text-links"><a href="#momentum">Read case study</a><a href="https://github.com/buinguyenbaokhanh/Quantitative-Momentum-Project" target="_blank" rel="noopener">Source code</a></div>
+          <p>I backtested 42 stocks. Raising trading costs from 0.10% to 0.25% turned a simulated 10.12% cumulative gain into a 9.24% loss.</p>
+          <dl class="metrics">
+            <div><dt>Lower annual turnover</dt><dd>80%</dd></div>
+            <div><dt>Days verified</dt><dd>2,515</dd></div>
+          </dl>
+          <div class="text-links"><a href="#momentum" aria-label="Read case study on momentum research">Read case study</a><a href="momentum.html">Interactive report</a></div>
+        </article>
+        <article class="project">
+          <button type="button" class="project-cover ml enlarge" aria-label="Enlarge model comparison chart">
+            <img src="assets/models.svg" alt="Four classification models compared by accuracy, from 60.19% for LSTM to 98.32% for random forest" width="1200" height="600">
+            <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <div class="project-caption">
+            <h3><a href="#classification">Sequence classification</a></h3>
+            <p class="tools">Python · scikit-learn · Keras</p>
+          </div>
+          <p>Our NUS team compared four models for classifying mRNA sequences. Random forest edged out logistic regression by just 0.14 percentage points.</p>
+          <dl class="metrics">
+            <div><dt>Best accuracy</dt><dd>98.32%</dd></div>
+            <div><dt>ROC-AUC</dt><dd>0.999</dd></div>
+          </dl>
+          <div class="text-links"><a href="#classification" aria-label="Read case study on sequence classification">Read case study</a><a href="https://github.com/buinguyenbaokhanh/IT1244_Team20_Project/blob/main/IT1244_Team20_Project.pdf" target="_blank" rel="noopener">Team report</a></div>
         </article>
       </div>
     </section>
-
     <section class="wrap section split" id="experience" aria-labelledby="work-heading">
-      <h2 id="work-heading">Experience</h2>
+      <h2 id="work-heading">Leadership &amp; experience</h2>
       <div class="roles">
         <article>
-          <div class="role-title"><h3>Co-founder</h3><time datetime="2026-06">Jun 2026 – Present</time></div>
-          <p class="organisation">Limelight Musicals · NUS</p>
-          <p>I co-founded a 70-member musical theatre group and lead eight songwriters creating original music for our productions.</p>
+          <div class="role-title"><h3>Co-founder &amp; Vice-President</h3><time datetime="2026-06">Jun 2026 – Present</time></div>
+          <p class="organisation"><a href="https://limelight-musicals.com/about/" target="_blank" rel="noopener">Limelight Musicals</a> · NUS</p>
+          <p>I help run a <strong>70-member</strong> musical theatre group. I lead eight songwriters and coordinate 39 collaborators across choreography, costumes, sets and production.</p>
         </article>
         <article>
           <div class="role-title"><h3>Cultural Director (Internal)</h3><time datetime="2026-05">May 2026 – Present</time></div>
           <p class="organisation">King Edward VII Hall · NUS</p>
-          <p>I coordinate four arts groups and three major productions for a hall of over 440 residents. I work with their leaders to resolve clashes over rehearsal time, venues and production schedules.</p>
+          <p>I coordinate four arts groups and three major productions for <strong>440+ residents</strong>. When groups need the same venue or rehearsal slot, I work with their leaders to keep both shows on schedule.</p>
         </article>
         <article>
-          <div class="role-title"><h3>Band Head</h3><time datetime="2024-09">Sep 2024 – May 2026</time></div>
+          <div class="role-title"><h3>Band Head &amp; Vice-Head</h3><time datetime="2024-09">Sep 2024 – May 2026</time></div>
           <p class="organisation">King Edward VII Hall · NUS</p>
-          <p>I led a 45-member band and organised two annual concerts that drew more than 350 people in total.</p>
+          <p>I started as Vice-Head and went on to lead the <strong>45-member</strong> band. Across two annual concerts, we played for more than 350 people.</p>
         </article>
         <article>
           <div class="role-title"><h3>Planning Committee</h3><time datetime="2023-09">Sep 2023 – Jan 2024</time></div>
           <p class="organisation">Project Diliverance · Timor-Leste</p>
-          <p>I worked with two software engineers on the fundraising website for a project that raised S$17,000 for new learning spaces at Cocoon Preschool in Dili.</p>
+          <p>I built the fundraising website with two software engineers. Our team raised <strong>S$17,000</strong> for new learning spaces at Cocoon Preschool in Dili.</p>
         </article>
       </div>
     </section>
-
     <section class="wrap section split" id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About me</h2>
+      <h2 id="about-heading">Education &amp; technical skills</h2>
       <div class="bio">
-        <p>My full name is Bui Nguyen Bao Khanh. I’m in my third year at NUS, specialising in Operations Research as part of my Data Science &amp; Analytics degree, with a second major in Quantitative Finance.</p>
-        <p>I like questions where the answer changes when you add a real constraint. How often should you trade once you have to pay for every order? Which team can you build with the items you actually have?</p>
-        <p>Outside of class, I spend much of my time in rehearsal rooms. I’ve led a hall band, sung in a choir and helped start a musical theatre group.</p>
+        <div class="role-title"><h3>National University of Singapore</h3><time datetime="2024-08">Aug 2024 – Present</time></div>
+        <p class="organisation">BSc (Honours) in Data Science &amp; Analytics · Year 3</p>
+        <p>I specialise in Operations Research and pursue a second major in Quantitative Finance. I’m interested in how practical constraints, like paying for every trade, change the decisions a model recommends.</p>
         <dl>
+          <div><dt>Coursework</dt><dd>Convex optimisation, stochastic processes, regression, algorithms and computer networks</dd></div>
           <div><dt>Languages</dt><dd>Python, SQL, R, Java, C#</dd></div>
-          <div><dt>Data &amp; modelling</dt><dd>pandas, NumPy, SciPy, scikit-learn, CVXPY</dd></div>
-          <div><dt>Development</dt><dd>React, SQLite, Git, GitHub Actions</dd></div>
+          <div><dt>Data &amp; modelling</dt><dd>pandas, NumPy, SciPy, scikit-learn, CVXPY, TensorFlow and Keras</dd></div>
+          <div><dt>Development</dt><dd>React, SQLite, Git and GitHub Actions</dd></div>
         </dl>
+      </div>
+    </section>
+    <section class="wrap section split" id="beyond" aria-labelledby="beyond-heading">
+      <h2 id="beyond-heading">Beyond work</h2>
+      <div class="arts">
+        <h3>Music and theatre</h3>
+        <p>I’ve sung in a choir, led a band and worked on an original musical. For Limelight’s <em>The Projection</em>, I was one of two assistant music directors. I orchestrated the opening number, <a href="https://limelight-musicals.com/shows/the-projection-2026/#song-we-nourish-the-soul" target="_blank" rel="noopener">We Nourish the Soul</a>, and the finale, <a href="https://limelight-musicals.com/shows/the-projection-2026/#song-welcome-home" target="_blank" rel="noopener">Welcome Home</a>.</p>
+        <figure>
+          <div class="photos">
+            <button type="button" class="enlarge" aria-label="Enlarge the music directors’ portrait"><img src="assets/music-directors.webp" alt="Assistant music directors Khanh Bui and Lynk Koh for The Projection" width="488" height="648" loading="lazy"></button>
+            <button type="button" class="enlarge" aria-label="Enlarge the Limelight stage photo"><img src="assets/limelight-stage.webp" width="1280" height="853" loading="lazy" alt="Limelight Musicals ensemble gathered on stage"></button>
+          </div>
+          <figcaption>Photos from <a href="https://limelight-musicals.com/" target="_blank" rel="noopener">Limelight Musicals</a></figcaption>
+        </figure>
       </div>
     </section>
     <section class="wrap section split" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in touch</h2>
       <div>
-        <p>I’m looking for internships in data science, quantitative finance and software engineering starting in May 2027.</p>
+        <p>I’m available for internships from May 2027 and interested in roles in data science, quantitative finance and software engineering.</p>
         <div class="email-row">
           <a href="mailto:buinguyenbaokhanh@u.nus.edu" id="address">buinguyenbaokhanh@u.nus.edu</a>
           <button id="copy-email" aria-label="Copy email address" type="button" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
@@ -141,21 +196,22 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© 2026 Khanh Bui</span><a href="#top">Back to top</a></footer>
+  <footer class="wrap"><span>© 2026 Bui Nguyen Bao Khanh</span><a href="#top">Back to top</a></footer>
   <dialog id="hexcall" aria-labelledby="hex-heading">
     <div class="dialog-top">
       <h2 id="hex-heading">HexCall</h2>
       <button type="button" class="dismiss" aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="case">
-      <p class="lead">In Teamfight Tactics, the highest-ranked lineup can be impossible to build halfway through a game. I built HexCall to answer the question I kept asking mid-game, <em>“What can I play from here?”</em></p>
-      <img alt="HexCall’s ranked lineups showing sample sizes, placements, items and champions" src="assets/hexcall.png" width="1440" height="960" loading="lazy">
-      <h3>Starting with what a player owns</h3>
-      <p>I built a Python pipeline to collect match data from North America, Europe West and Singapore. It stores the results in SQLite. In the React app, a player can select their items and champions, compare two lineups and see which pieces carry over.</p>
-      <h3>Fixing the rankings</h3>
-      <p>When I checked the rankings, 23 of 63 units were in the wrong tier. The pipeline mixed game versions and sent some requests to the wrong regional server. I separated the data by patch, corrected the routing and added a minimum sample size before a lineup can appear in the rankings.</p>
-      <h3>The trade-off</h3>
-      <p>Each lineup needs at least 200 player boards. That makes the list shorter just after an update. I show sample sizes so players can judge how much evidence sits behind a ranking.</p>
+      <p class="lead">Halfway through a game of Teamfight Tactics, the top-ranked lineup might already be out of reach. I built HexCall to answer the question I kept asking myself, <em>“What can I play from here?”</em></p>
+      <button class="enlarge case-preview" type="button" aria-label="Enlarge the ranked lineups"><img alt="HexCall’s ranked lineups with sample sizes, placements, items and champions" src="assets/hexcall.png" width="1440" height="960" loading="lazy"></button>
+      <h3>From match records to recommendations</h3>
+      <p>GitHub Actions runs my Python pipeline to collect match data from North America, Europe West and Singapore. I store it in SQLite and publish summaries that the React app can load without querying the game API. Players can compare two lineups and see which champions and items they can keep.</p>
+      <h3>Why I changed the rankings</h3>
+      <p>I traced 23 incorrectly ranked units out of 63 to mixed game versions and requests going to the wrong regional server. I separated the data by patch and fixed the routing. A lineup now needs at least 200 player boards in its sample to appear in the rankings.</p>
+      <p>The <a href="https://github.com/buinguyenbaokhanh/hexcall/blob/a1cfcb511f/data/manifest.json" target="_blank" rel="noopener">patch 19.1 snapshot</a> covers 129,016 player boards and 102 ranked lineups. The list shrinks just after an update because it takes time for new lineups to reach that threshold.</p>
+      <h3>Reducing the cost of an AI query</h3>
+      <p>For an optional chat prototype, I limited conversation history and retrieved the records needed to answer each question. My estimated model cost fell from about US$0.50 to under US$0.04 per query. Actual costs vary with the prompt and response length.</p>
       <div class="case-actions"><a class="button action" href="https://buinguyenbaokhanh.github.io/hexcall/" target="_blank" rel="noopener">Open HexCall</a><a class="subtle-link" href="https://github.com/buinguyenbaokhanh/hexcall" target="_blank" rel="noopener">Source code</a></div>
     </div>
   </dialog>
@@ -165,12 +221,14 @@
       <button type="button" class="dismiss" aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="case">
-      <p class="lead">Would buying recent winners and shorting recent losers still work after trading costs? I built a Python backtester to find out.</p>
-      <img alt="From 2015 to 2024, one dollar grew to $1.10 after trading costs and $1.25 without costs" src="assets/momentum.png" width="1280" height="640" loading="lazy">
-      <h3>How I tested it</h3>
-      <p>Each month, I ranked 42 US-listed stocks by their past returns, skipping the most recent month. The portfolio bought the strongest eight and shorted the weakest eight at the next trading day’s close. I checked the portfolio value and turnover independently across 2,515 trading days.</p>
+      <p class="lead">Could a strategy that buys recent winners and shorts recent losers survive trading costs? I built a Python backtester and compared seven scenarios over 2015–2024.</p>
+      <button class="enlarge case-preview" type="button" aria-label="Enlarge the momentum chart"><img alt="One dollar grew to $1.10 after trading costs and $1.25 without costs in the simulation" src="assets/momentum.png" width="1280" height="640" loading="lazy"></button>
+      <a href="momentum.html" class="subtle-link">Explore the interactive report</a>
+      <h3>How I checked my work</h3>
+      <p>Each month I ranked 42 US-listed stocks by their past returns, skipping the most recent month. The strategy bought the strongest eight and shorted the weakest eight at the next trading day’s close.</p>
+      <p>I wrote 40 automated tests and independently calculated the portfolio value and turnover for all 2,515 trading sessions. That check helped guard against counting gains before a trade could actually happen.</p>
       <h3>What changed the result</h3>
-      <p>Trading monthly brought annual turnover down from 64.9 to 12.8 times the portfolio’s value. Even then, a small increase in fees wiped out the gain.</p>
+      <p>Switching from daily to monthly trading cut annual turnover by 80%, from 64.9 to 12.8 times portfolio value. Even so, a 0.15 percentage point increase in trading costs erased the entire gain.</p>
       <table>
         <caption>Simulated cumulative return, 2015–2024</caption>
         <thead><tr><th scope="col">Rebalancing</th><th scope="col">Trading cost</th><th scope="col">Return</th></tr></thead>
@@ -182,10 +240,43 @@
         </tbody>
       </table>
       <p class="note">Costs are per dollar traded. These runs assume zero stock borrowing fees.</p>
-      <h3>What I would test next</h3>
-      <p>I chose the stock universe with hindsight, which introduces survivorship bias. I’d repeat the study using the stocks available at each point in time, including companies that later delisted.</p>
-      <div class="case-actions"><a class="button action" href="https://github.com/buinguyenbaokhanh/Quantitative-Momentum-Project" target="_blank" rel="noopener">View on GitHub</a><a class="subtle-link" href="https://github.com/buinguyenbaokhanh/Quantitative-Momentum-Project/blob/main/results/sensitivity.csv" target="_blank" rel="noopener">All seven scenarios</a></div>
+      <h3>How much confidence would I put in it?</h3>
+      <p>Across 119 holding periods, the average correlation between momentum rankings and subsequent return rankings was 0.027. The 95% bootstrap interval ran from −0.024 to 0.080. Since the interval includes zero, I can’t conclude that the rankings reliably predicted returns.</p>
+      <p>I chose the stocks with hindsight, so survivorship bias is a concern. My next test would include companies that later delisted and use the investment universe available on each decision date.</p>
+      <div class="case-actions"><a class="button action" href="momentum.html">Interactive report</a><a class="subtle-link" href="https://github.com/buinguyenbaokhanh/Quantitative-Momentum-Project" target="_blank" rel="noopener">Source code</a></div>
     </div>
+  </dialog>
+  <dialog id="classification" aria-labelledby="classification-heading">
+    <div class="dialog-top">
+      <h2 id="classification-heading">Sequence classification</h2>
+      <button type="button" class="dismiss" aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="case">
+      <p class="lead">Our NUS team compared two classical machine learning models with two neural networks. The two simplest models finished within 0.14 percentage points of each other on accuracy.</p>
+      <button class="enlarge case-preview" type="button" aria-label="Enlarge the model comparison"><img src="assets/models.svg" width="1200" height="600" loading="lazy" alt="Model accuracy in our IT1244 team project"></button>
+      <h3>My contribution</h3>
+      <p>I worked on feature engineering and model evaluation for our mRNA classification project. I compared accuracy with other measures, including how well each model ranked the two classes across decision thresholds.</p>
+      <table>
+        <caption>Results from our IT1244 team report, Table 1</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">ROC-AUC</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Random forest</th><td>98.32%</td><td>0.9990</td></tr>
+          <tr><th scope="row">Logistic regression</th><td>98.18%</td><td>0.9978</td></tr>
+          <tr><th scope="row">CNN</th><td>88.99%</td><td>0.9574</td></tr>
+          <tr><th scope="row">LSTM</th><td>60.19%</td><td>0.6650</td></tr>
+        </tbody>
+      </table>
+      <h3>What I took away</h3>
+      <p>Random forest led on both measures, but logistic regression came close. I’d want to see how stable that small difference is across samples before favouring one in a new setting.</p>
+      <div class="case-actions"><a class="button action" href="https://github.com/buinguyenbaokhanh/IT1244_Team20_Project/blob/main/IT1244_Team20_Project.pdf" target="_blank" rel="noopener">Read team report</a><a class="subtle-link" href="https://github.com/buinguyenbaokhanh/IT1244_Team20_Project" target="_blank" rel="noopener">Project repository</a></div>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="preview-title">
+    <div class="viewer-bar">
+      <h2 id="preview-title">Image preview</h2>
+      <button class="dismiss" type="button" aria-label="Close image" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="view-window"><button type="button" id="zoom-image" aria-label="Zoom in" aria-pressed="false"><img alt=""></button></div>
   </dialog>
 </body>
 </html>
