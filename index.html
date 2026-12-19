@@ -48,7 +48,7 @@
         <a href="#beyond">Beyond work</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="button resume" href="Bui_Nguyen_Bao_Khanh_CV.pdf" target="_blank" rel="noopener" aria-label="View résumé, PDF"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Résumé</a>
+      <a class="button resume" href="Bui_Nguyen_Bao_Khanh_CV.pdf?v=20261219" target="_blank" rel="noopener" aria-label="View résumé, PDF"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Résumé</a>
       <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
@@ -83,7 +83,7 @@
       <div class="project-grid">
         <article class="project">
           <button type="button" class="project-cover hex enlarge" aria-label="Enlarge HexCall screenshot">
-            <img src="assets/hexcall.png" alt="HexCall’s Teamfight Tactics rankings with item choices, placements and sample sizes" width="1440" height="960">
+            <img src="assets/hexcall-positioning.png" alt="HexCall’s suggested opening lineups and positioning for one Teamfight Tactics team" width="1173" height="785">
             <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
           <div class="project-caption">
@@ -108,8 +108,8 @@
           </div>
           <p>I backtested 42 stocks. Raising trading costs from 0.10% to 0.25% turned a simulated 10.12% cumulative gain into a 9.24% loss.</p>
           <dl class="metrics">
-            <div><dt>Lower annual turnover</dt><dd>80%</dd></div>
-            <div><dt>Days verified</dt><dd>2,515</dd></div>
+            <div><dt>Lower annual turnover</dt><dd>80.3%</dd></div>
+            <div><dt>Sessions checked</dt><dd>2,515</dd></div>
           </dl>
           <div class="text-links"><a href="#momentum" aria-label="Read case study on momentum research">Read case study</a><a href="momentum.html">Interactive report</a></div>
         </article>
@@ -124,7 +124,7 @@
           </div>
           <p>Our NUS team compared four models for classifying mRNA sequences. Random forest edged out logistic regression by just 0.14 percentage points.</p>
           <dl class="metrics">
-            <div><dt>Best accuracy</dt><dd>98.32%</dd></div>
+            <div><dt>Validation accuracy</dt><dd>98.32%</dd></div>
             <div><dt>ROC-AUC</dt><dd>0.999</dd></div>
           </dl>
           <div class="text-links"><a href="#classification" aria-label="Read case study on sequence classification">Read case study</a><a href="https://github.com/buinguyenbaokhanh/IT1244_Team20_Project/blob/main/IT1244_Team20_Project.pdf" target="_blank" rel="noopener">Team report</a></div>
@@ -145,9 +145,9 @@
           <p>I coordinate four arts groups and three major productions for <strong>440+ residents</strong>. When groups need the same venue or rehearsal slot, I work with their leaders to keep both shows on schedule.</p>
         </article>
         <article>
-          <div class="role-title"><h3>Band Head &amp; Vice-Head</h3><time datetime="2024-09">Sep 2024 – May 2026</time></div>
+          <div class="role-title"><h3>Band Head (previously Vice-Head)</h3><time datetime="2024-09">Sep 2024 – May 2026</time></div>
           <p class="organisation">King Edward VII Hall · NUS</p>
-          <p>I started as Vice-Head and went on to lead the <strong>45-member</strong> band. Across two annual concerts, we played for more than 350 people.</p>
+          <p>I started as Vice-Head and went on to lead the <strong>45-member</strong> band. Our two annual concerts drew a combined audience of <strong>350+</strong>.</p>
         </article>
         <article>
           <div class="role-title"><h3>Planning Committee</h3><time datetime="2023-09">Sep 2023 – Jan 2024</time></div>
@@ -221,7 +221,7 @@
           <button id="copy-email" aria-label="Copy email address" type="button" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
           <span role="status" id="copy-status"></span>
         </div>
-        <div class="text-links"><a href="https://www.linkedin.com/in/bui-nguyen-bao-khanh/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/buinguyenbaokhanh" target="_blank" rel="noopener">GitHub</a><a href="Bui_Nguyen_Bao_Khanh_CV.pdf" download>Download résumé</a></div>
+        <div class="text-links"><a href="https://www.linkedin.com/in/bui-nguyen-bao-khanh/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/buinguyenbaokhanh" target="_blank" rel="noopener">GitHub</a><a href="Bui_Nguyen_Bao_Khanh_CV.pdf?v=20261219" download>Download résumé</a></div>
       </div>
     </section>
   </main>
@@ -233,14 +233,14 @@
     </div>
     <div class="case">
       <p class="lead">Halfway through a game of Teamfight Tactics, the top-ranked lineup might already be out of reach. I built HexCall to answer the question I kept asking myself, <em>“What can I play from here?”</em></p>
-      <button class="enlarge case-preview" type="button" aria-label="Enlarge the ranked lineups"><img alt="HexCall’s ranked lineups with sample sizes, placements, items and champions" src="assets/hexcall.png" width="1440" height="960" loading="lazy"></button>
+      <button class="enlarge case-preview" type="button" aria-label="Enlarge the lineup guide"><img alt="HexCall’s opening lineups and positioning guide for one team, based on a sample of 293 boards" src="assets/hexcall-positioning.png" width="1173" height="785" loading="lazy"></button>
       <h3>From match records to recommendations</h3>
       <p>GitHub Actions runs my Python pipeline to collect match data from North America, Europe West and Singapore. I store it in SQLite and publish summaries that the React app can load without querying the game API. Players can compare two lineups and see which champions and items they can keep.</p>
       <h3>Why I changed the rankings</h3>
-      <p>I traced 23 incorrectly ranked units out of 63 to mixed game versions and requests going to the wrong regional server. I separated the data by patch and fixed the routing. A lineup now needs at least 200 player boards in its sample to appear in the rankings.</p>
-      <p>The <a href="https://github.com/buinguyenbaokhanh/hexcall/blob/a1cfcb511f/data/manifest.json" target="_blank" rel="noopener">patch 19.1 snapshot</a> covers 129,016 player boards and 102 ranked lineups. The list shrinks just after an update because it takes time for new lineups to reach that threshold.</p>
+      <p>In a <a href="https://github.com/buinguyenbaokhanh/hexcall/commit/2afa08361cd82df98049b4282a6f069611756873" target="_blank" rel="noopener">test that combined two patches</a>, 23 of 63 units landed in the wrong tier. I kept the rankings separate by patch. I also fixed a <a href="https://github.com/buinguyenbaokhanh/hexcall/commit/0776f29f183ef8c683aececbc6327b19bca128eb" target="_blank" rel="noopener">regional routing error</a> that excluded Southeast Asian matches.</p>
+      <p>The <a href="https://github.com/buinguyenbaokhanh/hexcall/blob/a1cfcb511fdf08fd59f9f82f88aadb4f618dd169/data/manifest.json" target="_blank" rel="noopener">patch 19.1 snapshot from 16 Dec 2026</a> covers 129,016 player boards across 3 regions and 102 ranked lineups. Each lineup needed at least 200 boards to qualify. The live totals change with each update.</p>
       <h3>Reducing the cost of an AI query</h3>
-      <p>For an optional chat prototype, I limited conversation history and retrieved the records needed to answer each question. My estimated model cost fell from about US$0.50 to under US$0.04 per query. Actual costs vary with the prompt and response length.</p>
+      <p>I built a chat prototype with 7 tools for retrieving game data. By limiting conversation history and fetching only the records needed to answer each question, I reduced the estimated model cost from about US$0.50 to under US$0.04 per query. Actual costs vary with the prompt and response length.</p>
       <div class="case-actions"><a class="button action" href="https://buinguyenbaokhanh.github.io/hexcall/" target="_blank" rel="noopener">Open HexCall</a><a class="subtle-link" href="https://github.com/buinguyenbaokhanh/hexcall" target="_blank" rel="noopener">Source code</a></div>
     </div>
   </dialog>
@@ -257,7 +257,7 @@
       <p>Each month I ranked 42 US-listed stocks by their past returns, skipping the most recent month. The strategy bought the strongest eight and shorted the weakest eight at the next trading day’s close.</p>
       <p>I wrote 40 automated tests and independently calculated the portfolio value and turnover for all 2,515 trading sessions. That check helped guard against counting gains before a trade could actually happen.</p>
       <h3>What changed the result</h3>
-      <p>Switching from daily to monthly trading cut annual turnover by 80%, from 64.9 to 12.8 times portfolio value. Even so, a 0.15 percentage point increase in trading costs erased the entire gain.</p>
+      <p>Switching from daily to monthly rebalancing cut annual turnover by 80.3%, from 64.9 to 12.8 times portfolio value. Cumulative transaction cost drag fell from 58.24 to 15.10 percentage points. Even so, raising the trading cost by 0.15 percentage points erased the entire gain.</p>
       <table>
         <caption>Simulated cumulative return, 2015–2024</caption>
         <thead><tr><th scope="col">Rebalancing</th><th scope="col">Trading cost</th><th scope="col">Return</th></tr></thead>
@@ -284,7 +284,7 @@
       <p class="lead">Our NUS team compared two classical machine learning models with two neural networks. The two simplest models finished within 0.14 percentage points of each other on accuracy.</p>
       <button class="enlarge case-preview" type="button" aria-label="Enlarge the model comparison"><img src="assets/models.svg" width="1200" height="600" loading="lazy" alt="Model accuracy in our IT1244 team project"></button>
       <h3>My contribution</h3>
-      <p>I worked on feature engineering and model evaluation for our mRNA classification project. I compared accuracy with other measures, including how well each model ranked the two classes across decision thresholds.</p>
+      <p>I engineered 15+ features for our team project and evaluated four classifiers on the same 2,858 validation observations. Random forest achieved 98.32% accuracy, a ROC-AUC of 0.999 and a Matthews correlation coefficient of 0.9641.</p>
       <table>
         <caption>Results from our IT1244 team report, Table 1</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">ROC-AUC</th></tr></thead>
