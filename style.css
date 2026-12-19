@@ -87,10 +87,13 @@ img{display:block;max-width:100%;height:auto}
 .text-links{gap:1.4rem;margin-top:1.12rem;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:32% 1fr;gap:5%}
 .split h2{margin-top:-.25rem;text-wrap:balance}
+.roles h3{text-wrap:balance}
+.roles strong{white-space:nowrap}
+.roles article p:not(.organisation)+p{margin-top:.7rem}
 .roles article+article{margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid var(--rule)}
 .role-title{flex-wrap:wrap;gap:.4rem 1rem}
 .organisation{color:#373c40;margin:.22rem 0 .8rem;font-size:.98rem}
-.roles article p:last-child,.bio p:not(.organisation),.arts p,#contact p{font-size:1.065rem;text-wrap:pretty;max-width:43rem}
+.roles article p:not(.organisation),.bio p:not(.organisation),.arts p,#contact p{font-size:1.065rem;text-wrap:pretty;max-width:43rem}
 .bio p+p{margin-top:1.05rem}
 .bio dl{border-top:1px solid var(--rule);margin-top:1.8rem;padding-top:1.5rem}
 .bio dl div{display:grid;grid-template-columns:minmax(9rem,28%) 1fr;gap:.8rem}
@@ -130,7 +133,7 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
 .project .text-links{margin-top:1rem;gap:.6rem 1.32rem}
 .project .text-links a{font-size:.922rem}
 .arts p{margin-top:.7rem}
-.organisation a,.arts a,.case p a{color:var(--ink);text-decoration:underline;text-decoration-color:#a8adb1;text-decoration-thickness:1px;text-underline-offset:3px}
+.intro-copy p a,.roles a,.arts a,.case p a{color:var(--ink);text-decoration:underline;text-decoration-color:#a8adb1;text-decoration-thickness:1px;text-underline-offset:3px}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,2.7fr)) repeat(3,minmax(0,4fr));gap:1.05rem;margin-top:2rem}
 .photos figure{margin:0;min-width:0}
 .photos button{overflow:hidden;aspect-ratio:4/3;border-radius:.74rem;width:100%;background:#f3f4f5}
@@ -169,7 +172,7 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .photos button:hover img{transform:scale(1.02)}
   .gallery-nav button:hover{background:#f4f5f6;border-radius:.5rem}
   .case-preview:hover img{opacity:.89}
-  .organisation a:hover,.arts a:hover,.case p a:hover{text-decoration-color:currentColor}
+  .intro-copy p a:hover,.roles a:hover,.arts a:hover,.case p a:hover{text-decoration-color:currentColor}
   .nav nav a:hover::after,footer a:hover::after{transform:scaleX(1)}
   .resume:hover,.dismiss:hover,.email-row button:hover{background:#eef0f1}
   .action:hover{background:#363b40}
@@ -276,7 +279,7 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .project-caption{margin:1.2rem 0 .65rem}
   .project-caption h3,.role-title h3{font-size:1.32rem}
   .project-cover{border-radius:.8rem}
-  .roles article p:last-child,.bio p:not(.organisation),.arts p,#contact p,.project>p{font-size:1rem}
+  .roles article p:not(.organisation),.bio p:not(.organisation),.arts p,#contact p,.project>p{font-size:1rem}
   .split{gap:1.8rem}
   .split h2{margin:0}
   .role-title{display:block}
