@@ -85,28 +85,82 @@ const frame = viewer.querySelector('.view-window');
 const zoom = document.querySelector('#zoom-image');
 const photo = zoom.querySelector('img');
 const label = document.querySelector('#preview-title');
+const gallery = [...document.querySelectorAll('.photos .enlarge')];
+const galleryNav = viewer.querySelector('.gallery-nav');
+const photoNumber = document.querySelector('#photo-number');
+let galleryIndex = -1;
 function setZoom(active) {
   zoom.setAttribute('aria-pressed', String(active));
   zoom.setAttribute('aria-label', active ? 'Zoom out' : 'Zoom in');
   frame.classList.toggle('zoomed', active);
 }
+function displayImage(trigger) {
+  const source = trigger.querySelector('img');
+  const caption = trigger.closest('figure')?.querySelector('figcaption');
+  galleryIndex = gallery.indexOf(trigger);
+  galleryNav.hidden = galleryIndex < 0;
+  viewer.classList.toggle('gallery-open', galleryIndex >= 0);
+  setZoom(false);
+  photo.src = source.currentSrc || source.src;
+  photo.alt = source.alt;
+  label.textContent = caption ? caption.innerText.trim().replace(/\s*\n+\s*/g, ' · ') : source.alt;
+  photoNumber.textContent = galleryIndex < 0 ? '' : `${galleryIndex + 1} / ${gallery.length}`;
+  frame.scrollTo(0,0);
+}
+function changePhoto(step) {
+  if (galleryIndex < 0) return;
+  displayImage(gallery[(galleryIndex + step + gallery.length) % gallery.length]);
+}
 document.querySelectorAll('.enlarge').forEach(trigger => {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', () => {
-    const source = trigger.querySelector('img');
-    setZoom(false);
-    photo.src = source.currentSrc || source.src;
-    photo.alt = source.alt;
-    label.textContent = source.alt;
+    displayImage(trigger);
     viewer.showModal();
-    frame.scrollTo(0,0);
   });
 });
+document.querySelector('#previous-photo').addEventListener('click', () => changePhoto(-1));
+document.querySelector('#next-photo').addEventListener('click', () => changePhoto(1));
+viewer.addEventListener('keydown', event => {
+  if (galleryIndex < 0 || event.altKey || event.ctrlKey || event.metaKey || frame.classList.contains('zoomed')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    changePhoto(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+let swipeStart;
+frame.addEventListener('touchstart', event => {
+  swipeStart = galleryIndex >= 0 && event.touches.length === 1 && !frame.classList.contains('zoomed')
+    ? event.touches[0] : null;
+}, {passive:true});
+frame.addEventListener('touchcancel', () => { swipeStart = null; });
+frame.addEventListener('touchend', event => {
+  if (!swipeStart) return;
+  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(dx) > Math.max(44, 1.5 * Math.abs(dy))) {
+    if (event.cancelable) event.preventDefault();
+    changePhoto(dx < 0 ? 1 : -1);
+  }
+}, {passive:false});
+viewer.addEventListener('close', () => {
+  galleryIndex = -1;
+  swipeStart = null;
+  viewer.classList.remove('gallery-open');
+});
 zoom.addEventListener('click', event => {
+  if (frame.classList.contains('zoomed')) {
+    setZoom(false);
+    return;
+  }
   const rect = photo.getBoundingClientRect();
-  const x = event.detail ? (event.clientX - rect.left) / rect.width : .5;
-  const y = event.detail ? (event.clientY - rect.top) / rect.height : .5;
-  setZoom(!frame.classList.contains('zoomed'));
+  if (!photo.naturalWidth || !photo.naturalHeight) return;
+  // Exclude the margins around a contained portrait when locating the zoom point.
+  const scale = Math.min(rect.width / photo.naturalWidth, rect.height / photo.naturalHeight);
+  const x = event.detail ? .5 + (event.clientX - rect.left - rect.width / 2) / (photo.naturalWidth * scale) : .5;
+  const y = event.detail ? .5 + (event.clientY - rect.top - rect.height / 2) / (photo.naturalHeight * scale) : .5;
+  if (x < 0 || x > 1 || y < 0 || y > 1) return;
+  setZoom(true);
   frame.scrollLeft = x * photo.clientWidth - frame.clientWidth / 2;
   frame.scrollTop = y * photo.clientHeight - frame.clientHeight / 2;
 });

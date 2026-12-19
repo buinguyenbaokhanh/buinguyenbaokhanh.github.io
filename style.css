@@ -125,14 +125,17 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
 .project:first-child .metrics{grid-template-columns:1.92fr 1fr}
 .project .text-links{margin-top:1rem;gap:.6rem 1.32rem}
 .project .text-links a{font-size:.922rem}
-.arts p{margin:.7rem 0 1.4rem}
+.arts p{margin-top:.7rem}
 .organisation a,.arts a,.case p a{color:var(--ink);text-decoration:underline;text-decoration-color:#a8adb1;text-decoration-thickness:1px;text-underline-offset:3px}
-.arts figure{margin:0}
-.photos{display:grid;grid-template-columns:1fr 2fr;gap:.88rem}
-.photos button{overflow:hidden;aspect-ratio:488/648;border-radius:.74rem;width:100%}
-.photos button+button{aspect-ratio:976/648}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,2.7fr)) repeat(3,minmax(0,4fr));gap:1.05rem;margin-top:2rem}
+.photos figure{margin:0;min-width:0}
+.photos button{overflow:hidden;aspect-ratio:4/3;border-radius:.74rem;width:100%;background:#f3f4f5}
+.photos figure:nth-child(-n+2) button{aspect-ratio:9/10}
 .photos img{height:100%;width:100%;object-fit:cover;transition:transform .4s var(--ease)}
-figcaption{font-size:.875rem;color:var(--muted);margin-top:.65rem}
+.photos figure:first-child img{object-position:50% 80%}
+.photos figure:last-child img{transform-origin:top center}
+.photos figcaption{font-size:.85rem;color:var(--muted);line-height:1.42;margin-top:.7rem}
+.photos strong{display:block;font-size:.98rem;letter-spacing:-.023em;margin-bottom:.12rem;text-wrap:balance}
 .case p+p{margin-top:.75rem}
 .case-preview{width:100%;margin:1.4rem 0 1.1rem}
 .case-preview img{transition:opacity .2s}
@@ -146,10 +149,21 @@ figcaption{font-size:.875rem;color:var(--muted);margin-top:.65rem}
 .view-window.zoomed #zoom-image{cursor:zoom-out}
 .view-window.zoomed #zoom-image img{max-height:none;max-width:none;width:clamp(900px,150vw,2100px)}
 #zoom-image:focus-visible{outline-offset:-4px}
+#viewer.gallery-open[open]{width:min(92vw,54rem);max-height:94dvh;display:flex;flex-direction:column}
+#viewer.gallery-open .view-window{height:min(68dvh,42rem);min-height:0;touch-action:pan-y pinch-zoom}
+#viewer.gallery-open .view-window.zoomed{touch-action:auto}
+#viewer.gallery-open .view-window:not(.zoomed) #zoom-image,
+#viewer.gallery-open .view-window:not(.zoomed) img{width:100%;height:100%;max-width:100%;max-height:100%;min-height:0}
+#viewer.gallery-open .view-window:not(.zoomed){grid-template:100% / 100%}
+.gallery-nav:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.4rem .75rem;font-size:.9rem}
+.gallery-nav button{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.25rem .5rem;font-family:DM,Arial,sans-serif;font-weight:700}
+.gallery-nav button span{font-size:1.2rem;font-weight:400}
+#photo-number{font-variant-numeric:tabular-nums;color:var(--muted)}
 @media(hover:hover){
   .expand{opacity:0;transform:translateY(-4px)}
   .project-cover:hover .expand,.project-cover:focus-visible .expand{opacity:1;transform:translateY(0)}
-  .photos button:hover img{transform:scale(1.03)}
+  .photos button:hover img{transform:scale(1.02)}
+  .gallery-nav button:hover{background:#f4f5f6;border-radius:.5rem}
   .case-preview:hover img{opacity:.89}
   .organisation a:hover,.arts a:hover,.case p a:hover{text-decoration-color:currentColor}
   .nav nav a:hover::after,footer a:hover::after{transform:scaleX(1)}
@@ -170,6 +184,14 @@ figcaption{font-size:.875rem;color:var(--muted);margin-top:.65rem}
   .project-caption{display:block}
   .tools{margin-top:.28rem}
   .split{grid-template-columns:28% 1fr;gap:5%}
+  .photos{gap:1.25rem .8rem}
+}
+@media(min-width:761px) and (max-width:1020px){
+  .photos{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .photos figure{grid-column:span 2}
+  .photos figure:nth-child(-n+2){grid-column:span 3}
+  .photos figure:nth-child(-n+2) button{aspect-ratio:4/3}
+  .photos figure:nth-child(2) img{object-position:50% 65%}
 }
 @media(min-width:901px) and (max-width:1090px){
   .nav,.nav nav{gap:1.3rem}
@@ -221,8 +243,15 @@ figcaption{font-size:.875rem;color:var(--muted);margin-top:.65rem}
   .project .text-links{gap:.7rem 1.25rem}
   .metrics{padding-block:.8rem;margin-top:1rem}
   .metrics dd{font-size:1.42rem}
-  .photos{gap:.56rem}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .75rem;margin-top:1.4rem}
+  .photos figure:nth-child(-n+2) button{aspect-ratio:4/5}
+  .photos figure:nth-child(3){grid-column:1/-1;grid-row:auto}
+  .photos figure:nth-child(3) button{aspect-ratio:16/9}
+  .photos figcaption{margin-top:.48rem;font-size:.8rem}
+  .photos strong{font-size:.93rem}
   .photos button{border-radius:.5rem}
+  #viewer.gallery-open .view-window{height:min(61dvh,112vw)}
+  .gallery-nav:not([hidden]){padding:.25rem .4rem;font-size:.84rem}
   .viewer-bar h2{font-size:.875rem}
   .viewer-bar{padding:.6rem .75rem}
   .split h2{text-wrap:initial}
@@ -230,7 +259,7 @@ figcaption{font-size:.875rem;color:var(--muted);margin-top:.65rem}
   .bio p.organisation{margin:.3rem 0 1rem}
   .bio p+p{margin-top:0}
   .bio dl div,.bio dl div+div{gap:0}
-  .arts p{margin:.6rem 0 1.3rem}
+  .arts p{margin-top:.6rem}
   footer{gap:.6rem;flex-wrap:wrap}
   .case .case-preview{margin:1rem 0}
   .heading .subtle-link{font-size:.85rem}
