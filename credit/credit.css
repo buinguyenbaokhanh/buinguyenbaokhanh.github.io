@@ -3,7 +3,7 @@
 .report-header .nav{height:4.65rem}
 .report-header a span{margin-right:.28rem}
 .opening{margin:clamp(2.1rem,4.4vw,3.65rem) 0 2rem}
-.eyebrow{color:var(--blue);font:700 .84rem/1.4 DM,Arial,sans-serif;text-transform:uppercase;letter-spacing:.085em}
+.eyebrow{color:var(--blue);font:700 .84rem/1.4 DM,Arial,sans-serif;letter-spacing:.085em}
 .eyebrow span{margin-inline:.38em}
 h1{font-size:clamp(2.2rem,5vw,4.1rem);margin:.72rem 0 .9rem;letter-spacing:-.059em}
 .opening p:last-child{max-width:46rem;font-size:clamp(1rem,1.5vw,1.14rem);line-height:1.52}

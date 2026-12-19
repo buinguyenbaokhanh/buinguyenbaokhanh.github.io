@@ -323,6 +323,11 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .heading .subtle-link{display:none}
   .resume .icon{display:none}
 }
+@media(max-width:355px){
+  .hero-links .action{padding-inline:.85rem}
+  .available{font-size:.8rem;letter-spacing:-.026em;gap:.4rem}
+  .project-caption h3{font-size:5.72vw}
+}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::after{transition:none!important}

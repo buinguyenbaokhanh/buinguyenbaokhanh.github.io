@@ -11,21 +11,21 @@ const controls = ['spread', 'fx', 'floor'].map(el);
 const presets = [...document.querySelectorAll('[data-preset]')];
 const settings = () => Object.fromEntries(controls.map(c => [c.id, c.valueAsNumber]));
 const inputs = [
-  ['Revenue', 'sales'], ['US revenue', 'usSales'], ['Operating profit', 'profit'],
-  ['Gross interest expense', 'interest'], ['Current assets', 'currentAssets'],
-  ['Current liabilities', 'currentLiabilities'], ['Cash and equivalents', 'cash'],
-  ['Short-term investments', 'investments'], ['Debt due within a year', 'currentDebt'],
-  ['Long-term debt', 'longDebt'], ['Operating cash flow', 'operations'], ['Capital spending', 'capex'],
+  ['Revenue', 'sales'], ['US Revenue', 'usSales'], ['Operating Profit', 'profit'],
+  ['Gross Interest Expense', 'interest'], ['Current Assets', 'currentAssets'],
+  ['Current Liabilities', 'currentLiabilities'], ['Cash And Equivalents', 'cash'],
+  ['Short-Term Investments', 'investments'], ['Debt Due Within A Year', 'currentDebt'],
+  ['Long-Term Debt', 'longDebt'], ['Operating Cash Flow', 'operations'], ['Capital Spending', 'capex'],
 ];
 const baseline = [
-  ['Current ratio', 'liquidity', multiple], ['Net debt', 'netDebt'],
-  ['Net debt / operating profit', 'leverage', multiple], ['Cash after capex', 'cashAfterCapex'],
-  ['Non-US revenue share', 'overseasShare', percent], ['Interest coverage', 'reportedCoverage', showCover],
+  ['Current Ratio', 'liquidity', multiple], ['Net Debt', 'netDebt'],
+  ['Net Debt / Operating Profit', 'leverage', multiple], ['Cash After Capex', 'cashAfterCapex'],
+  ['Non-US Revenue Share', 'overseasShare', percent], ['Interest Coverage', 'reportedCoverage', showCover],
 ];
 const adjusted = [
-  ['Operating profit', 'profit'], ['Extra interest', 'extraInterest'],
-  ['Gross interest expense', 'interest'], ['Interest coverage', 'coverage', showCover],
-  ['Interest headroom', 'headroom'],
+  ['Operating Profit', 'profit'], ['Extra Interest', 'extraInterest'],
+  ['Gross Interest Expense', 'interest'], ['Interest Coverage', 'coverage', showCover],
+  ['Interest Headroom', 'headroom'],
 ];
 
 function table(id, fields, values) {
@@ -65,8 +65,8 @@ function update() {
     input.setAttribute('aria-valuetext', el(input.id + '-value').textContent.replace('bp', 'basis points').replace('×', ' times'));
     input.style.setProperty('--fill', (input.valueAsNumber - input.min) * 100 / (input.max - input.min) + '%');
   });
-  put('floor-key', multiple(floor) + ' minimum');
-  put('terms', 'Refinancing ' + el('spread-value').textContent + ' · FX loss ' + fx + '%');
+  put('floor-key', multiple(floor) + ' Minimum');
+  put('terms', 'Refinancing ' + el('spread-value').textContent + ' · FX Loss ' + fx + '%');
   document.querySelector('.chart').style.setProperty('--limit', floor * 10 + '%');
   results.forEach((result, index) => {
     const id = index === 0 ? 'ko' : 'pep';
@@ -74,16 +74,16 @@ function update() {
     put(id + '-cover', showCover(result.coverage));
     put(id + '-reported', 'Reported ' + showCover(result.reportedCoverage));
     const margin = gap < .005 ? '<0.01×' : multiple(gap);
-    put(id + '-gap', gap < 1e-10 ? 'At minimum' : margin + (result.clears ? ' above' : ' below') + ' minimum');
+    put(id + '-gap', gap < 1e-10 ? 'At Minimum' : margin + (result.clears ? ' Above' : ' Below') + ' Minimum');
     el(id + '-bar').style.width = result.coverage * 10 + '%';
     el(id + '-cover').closest('.bar-row').classList.toggle('below', !result.clears);
   });
 
   const pass = results.map(r => r.clears);
   let action;
-  if (pass.every(Boolean)) action = 'Advance both borrowers for review. Coca-Cola has more room.';
-  else if (!pass.some(Boolean)) action = 'Request a refinancing plan from both borrowers before proceeding.';
-  else action = 'Advance ' + borrowers[pass.indexOf(true)].name + ' for review. Request a refinancing plan from ' + borrowers[pass.indexOf(false)].name + '.';
+  if (pass.every(Boolean)) action = 'Advance Both Borrowers For Review. Coca-Cola Has More Room.';
+  else if (!pass.some(Boolean)) action = 'Request A Refinancing Plan From Both Borrowers Before Proceeding.';
+  else action = 'Advance ' + borrowers[pass.indexOf(true)].name + ' For Review. Request A Refinancing Plan From ' + borrowers[pass.indexOf(false)].name + '.';
   put('decision', action);
   put('reason', 'At a ' + multiple(floor) + ' minimum, ' + describeRoom(borrowers[0], results[0]) + ' ' + describeRoom(borrowers[1], results[1]));
   table('scenario-rows', adjusted, results);
@@ -100,10 +100,10 @@ function exportScenario() {
   const params = settings();
   const results = borrowers.map(b => analyse(b, params));
   const rows = [
-    ['FY2025 credit case', 'Value'],
-    ['Refinancing increase (basis points)', params.spread],
-    ['Overseas profit loss (%)', params.fx],
-    ['Minimum coverage (x)', params.floor],
+    ['FY2025 Credit Case', 'Value'],
+    ['Refinancing Increase (Basis Points)', params.spread],
+    ['Overseas Profit Loss (%)', params.fx],
+    ['Minimum Coverage (x)', params.floor],
   ];
   for (const [section, fields, values] of [
     ['Inputs', inputs, borrowers], ['Baseline', baseline, results], ['Scenario', adjusted, results],
@@ -114,7 +114,7 @@ function exportScenario() {
       rows.push([label, unit, ...values.map(v => Number((v[key] * (format === percent ? 100 : 1)).toFixed(6)))]);
     });
   }
-  rows.push(['Clears minimum', '', ...results.map(r => r.clears ? 'Yes' : 'No')]);
+  rows.push(['Clears Minimum', '', ...results.map(r => r.clears ? 'Yes' : 'No')]);
   const csv = rows.map(row => row.join(',')).join('\r\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));

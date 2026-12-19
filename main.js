@@ -2,7 +2,7 @@ const menu = document.querySelector('#menu');
 const navigation = document.querySelector('#navigation');
 function toggleMenu(state) {
   menu.setAttribute('aria-expanded', String(state));
-  menu.setAttribute('aria-label', state ? 'Close menu' : 'Open menu');
+  menu.setAttribute('aria-label', state ? 'Close Menu' : 'Open Menu');
   navigation.classList.toggle('open', state);
 }
 menu.addEventListener('click', () => toggleMenu(!navigation.classList.contains('open')));
@@ -91,7 +91,7 @@ const photoNumber = document.querySelector('#photo-number');
 let galleryIndex = -1;
 function setZoom(active) {
   zoom.setAttribute('aria-pressed', String(active));
-  zoom.setAttribute('aria-label', active ? 'Zoom out' : 'Zoom in');
+  zoom.setAttribute('aria-label', active ? 'Zoom Out' : 'Zoom In');
   frame.classList.toggle('zoomed', active);
 }
 function displayImage(trigger) {
@@ -103,7 +103,7 @@ function displayImage(trigger) {
   setZoom(false);
   photo.src = source.currentSrc || source.src;
   photo.alt = source.alt;
-  label.textContent = caption ? caption.innerText.trim().replace(/\s*\n+\s*/g, ' · ') : source.alt;
+  label.textContent = caption ? caption.innerText.trim().replace(/\s*\n+\s*/g, ' · ') : trigger.dataset.title || source.alt;
   photoNumber.textContent = galleryIndex < 0 ? '' : `${galleryIndex + 1} / ${gallery.length}`;
   frame.scrollTo(0,0);
 }
