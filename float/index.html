@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>Float · Treasury Dashboard</title>
+<link rel="icon" href="float.svg">
+<link rel="preload" href="vendor/SourceSans.woff2" as="font" crossorigin>
+<link rel="preload" href="examples.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="finance.css">
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+<script defer src="vendor/plotly-basic.min.js"></script>
+</head>
+<body>
+<button id="shade" aria-label="Dismiss settings" hidden></button>
+<aside id="sidebar" aria-label="Scenario inputs">
+  <div class="brand"><img src="float.svg" alt="">Float<button class="icon-btn" id="close" aria-label="Hide scenario inputs"><svg><use href="icons.svg#ic-panel-left"/></svg></button></div>
+  <div class="between"><h3>Scenario Inputs</h3><button class="text-btn" id="reset"><svg><use href="icons.svg#ic-rotate-ccw"/></svg>Reset</button></div>
+  <select aria-label="Scenario preset" id="preset">
+    <option>30-Day Delay</option><option>On-Time Payment</option><option>Original Credit Limit</option><option>Stronger USD (+5%)</option><option>Combined Stress</option><option disabled>Custom</option>
+  </select>
+  <div id="scope" class="toggle" aria-label="Scope"><button data-scope="portfolio">Portfolio</button><button data-scope="order">Order Only</button></div>
+  <h4>Key Assumptions</h4>
+  <div id="assumptions"></div>
+  <label for="delay" class="between">Customer Delay (days)<output id="delay-value" for="delay"></output></label>
+  <input id="delay" type="range" min="0" max="120" step="1" aria-label="Customer delay in days">
+  <div id="details"></div>
+  <div class="note"><i></i>Simulated data · SGD unless noted</div>
+</aside>
+<main>
+  <header>
+    <button class="icon-btn" id="open" aria-label="Show scenario inputs"><svg><use href="icons.svg#ic-panel-left"/></svg><span>Inputs</span></button>
+    <nav aria-label="Dashboard view">
+      <button data-page="order" aria-pressed="true"><svg><use href="icons.svg#ic-layout-dashboard"/></svg>Order Decision</button>
+      <button data-page="calendar"><svg><use href="icons.svg#ic-calendar-days"/></svg>Cash Calendar</button>
+      <button data-page="scenarios"><svg><use href="icons.svg#ic-arrow-left-right"/></svg>Scenarios</button>
+    </nav>
+    <div id="downloads">
+      <button id="export" class="primary" aria-expanded="false" disabled><svg><use href="icons.svg#ic-download"/></svg>Export<svg><use href="icons.svg#ic-chevron-down"/></svg></button>
+      <div class="menu" hidden>
+        <strong>Current Scenario</strong>
+        <button data-file="pdf"><svg><use href="icons.svg#ic-file-text"/></svg>Treasury Memo · PDF</button>
+        <button data-file="zip"><svg><use href="icons.svg#ic-folder-archive"/></svg>All Reports · ZIP</button>
+      </div>
+    </div>
+  </header>
+  <div id="alert" role="alert" hidden></div>
+  <section id="content"><h1>Order Decision</h1><p>Loading the cash forecast…</p></section>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Enable JavaScript to run the treasury dashboard.</noscript>
+</body>
+</html>
