@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Corporate Credit Analysis · Coca-Cola Vs PepsiCo | Khanh Bui</title>
-  <meta name="description" content="Test how higher refinancing costs and currency movements affect interest coverage at Coca-Cola and PepsiCo using their FY2025 financial statements.">
+  <title>Credit Analysis &amp; Equity Valuation · Coca-Cola Vs PepsiCo | Khanh Bui</title>
+  <meta name="description" content="Compare Coca-Cola and PepsiCo using FY2025 results. Test refinancing risk, then see how dividend payouts and the cost of equity affect historical valuations.">
   <link rel="canonical" href="https://buinguyenbaokhanh.github.io/credit/">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../style.css?v=titles1">
   <link rel="stylesheet" href="credit.css?v=titles1">
   <script type="module" src="dashboard.js?v=titles1"></script>
+  <script type="module" src="equity.js"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip To Analysis</a>
@@ -21,9 +22,9 @@
   </header>
   <main class="wrap" id="main">
     <div class="opening">
-      <p class="eyebrow">Corporate Credit <span>·</span> FY2025</p>
+      <p class="eyebrow">Credit &amp; Equity <span>·</span> FY2025</p>
       <h1>Coca-Cola Vs PepsiCo</h1>
-      <p>Which borrower has more room to absorb higher refinancing costs and a drop in the dollar value of overseas profits?</p>
+      <p>Which company could better absorb higher borrowing costs? And which came closer to justifying its share price through dividends?</p>
     </div>
 
     <section class="scenario" aria-labelledby="scenario-title">
@@ -69,7 +70,8 @@
       <div class="section-label">
         <h2 id="memo-title">Credit Memo</h2>
         <p id="terms">Refinancing +200 bp · FX Loss 10%</p>
-        <a class="subtle-link" href="#scenario-title">Change Assumptions</a>
+        <a class="subtle-link" href="#scenario-title">Change Assumptions</a><br>
+        <a class="subtle-link" href="#equity">Explore Equity Valuation</a>
       </div>
       <div class="reading">
         <div aria-live="polite" aria-atomic="true">
@@ -96,6 +98,60 @@
         <h3>Why Cash Flow Alone Is Misleading</h3>
         <p>PepsiCo generated $7.67bn after capital spending, compared with $5.30bn at Coca-Cola. Coca-Cola’s operating cash flow included $6.07bn of its final fairlife acquisition payment. Excluding that one payment would lift its figure to $11.37bn and reverse the ranking. The table keeps the actual cash outflow.</p>
         <p>Coca-Cola also had $1.46 of current assets per dollar of current liabilities, against $0.85 for PepsiCo. For PepsiCo, the next question is whether customer receipts arrive before suppliers need paying.</p>
+      </div>
+    </section>
+    <section class="report-section" id="equity" aria-labelledby="equity-title">
+      <div class="section-label">
+        <h2 id="equity-title">Equity Valuation</h2>
+        <p>Historical Case · 31 March 2026</p>
+        <div id="equity-controls" hidden>
+          <div class="control" style="margin-top:1.35rem">
+            <label for="equity-rate">Cost Of Equity</label>
+            <output for="equity-rate">7.00%</output>
+            <input id="equity-rate" type="range" min="5.5" max="9" step="0.25" value="7">
+          </div>
+          <label style="font-size:.9rem"><input type="checkbox" id="equal-payout"> Set Both Payout Ratios To 70%</label>
+          <div class="meta"><span>Terminal Growth 2.5%</span><button id="equity-reset" type="button">Reset Valuation</button></div>
+        </div>
+      </div>
+      <div class="reading">
+        <h3>How Much Of The Price Can Dividends Explain?</h3>
+        <p>Both companies traded near 25 times FY2025 earnings. PepsiCo’s declared dividends amounted to 94% of earnings per share, against 67% for Coca-Cola. That difference matters more than the small gap in earnings multiples.</p>
+        <table style="margin:1.25rem 0 .8rem">
+          <caption>Discounted Dividends Per Share (US$)</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Coca-Cola</th><th scope="col">PepsiCo</th></tr></thead>
+          <tbody id="equity-values">
+            <tr><th scope="row">Bear</th><td>$41.97</td><td>$107.19</td></tr>
+            <tr style="color:var(--blue);font-family:DM,Arial,sans-serif"><th scope="row">Base</th><td>$49.68</td><td>$136.93</td></tr>
+            <tr><th scope="row">Bull</th><td>$56.09</td><td>$165.31</td></tr>
+            <tr><th scope="row">Market Close</th><td>$76.05</td><td>$155.29</td></tr>
+          </tbody>
+        </table>
+        <p id="equity-result" aria-live="polite">The base case puts Coca-Cola 34.7% below and PepsiCo 11.8% below their respective closing prices. Dividends after year five account for 81% of both estimates.</p>
+        <p><strong>Investment Thesis.</strong> At a 7% required return, neither base case justified the March price on dividends alone. PepsiCo came closer, but that depended on distributing nearly all earnings. At a common 70% payout, Coca-Cola came closer instead. The next step would be to test whether PepsiCo could sustain its dividend while funding growth.</p>
+        <details style="margin-top:1.2rem">
+          <summary>Forecasts, Assumptions And Sources</summary>
+          <table>
+            <caption>FY2025 Inputs And March Multiples</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Coca-Cola</th><th scope="col">PepsiCo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Revenue (US$m)</th><td>47,941</td><td>93,925</td></tr>
+              <tr><th scope="row">Attributable Income (US$m)</th><td>13,107</td><td>8,240</td></tr>
+              <tr><th scope="row">Net Margin</th><td>27.34%</td><td>8.77%</td></tr>
+              <tr><th scope="row">Diluted EPS</th><td>$3.04</td><td>$6.00</td></tr>
+              <tr><th scope="row">Dividend Per Share</th><td>$2.04</td><td>$5.6225</td></tr>
+              <tr><th scope="row">Price / Earnings</th><td>25.0×</td><td>25.9×</td></tr>
+            </tbody>
+          </table>
+          <p>In the base case, annual sales grow 4% for five years and net margins stay flat. Year-five sales reach $58.3bn for Coca-Cola and $114.3bn for PepsiCo. The bear case assumes 1% growth and a one percentage point margin decline over five years. The bull case assumes 6% growth and a one point gain. Each margin changes in equal annual steps.</p>
+          <p>Each forecast scales FY2025 diluted earnings per share by the change in net income, holding share count fixed. Multiplying by the payout ratio gives the annual dividend. The first payment is modelled one year after 31 March 2026. The model discounts five annual dividends and a terminal value equal to the sixth dividend divided by the cost of equity less 2.5% perpetual growth. It ignores quarterly payment dates.</p>
+          <p>These scenarios isolate payout risk. They assume a common required return and fixed growth within each scenario, omit buybacks and do not model how retained earnings finance growth. They use FY2025 results and unadjusted closing prices. The lending stress test above runs separately.</p>
+          <ul class="sources">
+            <li><a href="#method">FY2025 Annual Filings</a><span>Income, Revenue, EPS And Dividends</span></li>
+            <li><a href="https://www.stockquote.io/stocks/KO/history?page=8" target="_blank" rel="noopener">Coca-Cola Price History</a><span>31 March 2026 · Close</span></li>
+            <li><a href="https://finance.yahoo.com/quote/PEP/history/" target="_blank" rel="noopener">PepsiCo Price History</a><span>31 March 2026 · Close</span></li>
+          </ul>
+        </details>
       </div>
     </section>
     <section class="report-section" id="method" aria-labelledby="method-title">

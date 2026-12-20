@@ -105,12 +105,12 @@
         </a>
         <div>
           <div class="project-caption">
-            <h3 id="credit-title"><a href="credit/">Corporate Credit Analysis</a></h3>
+            <h3 id="credit-title"><a href="credit/">Credit Analysis &amp; Equity Valuation</a></h3>
             <a class="source-link" href="https://github.com/buinguyenbaokhanh/buinguyenbaokhanh.github.io/tree/main/credit" target="_blank" rel="noopener" aria-label="Corporate Credit Model On GitHub" title="View Source On GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
             <p class="tools"><span>Financial Modelling · JavaScript</span><span><time datetime="2026-12">Dec 2026</time></span></p>
           </div>
-          <p><strong>Coca-Cola met the model’s 6× interest coverage target. PepsiCo fell short.</strong> The FY2025 stress case raises refinancing rates by 200 basis points and cuts the dollar value of overseas profit by 10%.</p>
-          <div class="text-links"><a href="credit/">Run Stress Test</a><a href="credit/#memo">Read Credit Memo</a><a href="credit/Corporate_Credit_Analysis.xlsx" download>Download Excel Model</a></div>
+          <p><strong>Coca-Cola met the model’s 6× interest coverage target. PepsiCo fell short.</strong> PepsiCo came closer to justifying its March 2026 share price through dividends, but only at a higher payout ratio.</p>
+          <div class="text-links"><a href="credit/">Run Stress Test</a><a href="credit/#memo">Read Credit Memo</a><a href="credit/#equity">Equity Valuation</a><a href="credit/Corporate_Credit_Analysis.xlsx" download>Download Excel Model</a></div>
         </div>
       </article>
       <div class="project-grid">
@@ -123,7 +123,7 @@
             <a class="source-link" href="https://github.com/buinguyenbaokhanh/hexcall" target="_blank" rel="noopener" aria-label="HexCall Source Code On GitHub" title="View Source On GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
             <p class="tools"><span>Python · SQLite · React</span><span><time datetime="2026-08">Aug 2026</time> – Present</span></p>
           </div>
-          <p><strong>My test showed that mixing game versions misranked 23 of 63 units.</strong> HexCall’s pipeline now ranks units by version before recommending Teamfight Tactics lineups.</p>
+          <p><strong>Pooling two game versions changed the performance tier of 23 of 63 units.</strong> HexCall’s pipeline now ranks units by version before recommending Teamfight Tactics lineups.</p>
           <dl class="metrics">
             <div><dt>Player Boards, Patch 19.1</dt><dd>129,016</dd></div>
             <div><dt>Regions</dt><dd>3</dd></div>
@@ -277,7 +277,7 @@
       <h3>How I Modelled The Cash Flows</h3>
       <p>I built a daily cash ledger in Python and used linear programming to minimise interest and fees. Trade loans and revolving credit share one limit. I then replayed every payment to check that cash stayed at or above the S$100,000 reserve and all debt was repaid.</p>
       <h3>What A Late Payment Changes</h3>
-      <p>With S$750,000 in credit, the revolving line alone was cheapest for an on-time payment. When I delayed collection by 30 days, adding trade loans saved S$151.71 compared with relying on the revolving line alone.</p>
+      <p>With S$750,000 in credit and on-time payment, using only the revolving line cost 44.4% less than drawing trade loans first. When I delayed collection by 30 days, adding trade loans saved S$151.71 compared with relying on the revolving line alone.</p>
       <table>
         <caption>Simulated Financing Costs</caption>
         <thead><tr><th scope="col">Payment</th><th scope="col">Revolver Only</th><th scope="col">Optimised</th></tr></thead>
@@ -309,10 +309,19 @@
       <h3>From Match Records To Recommendations</h3>
       <p>GitHub Actions runs my Python pipeline to collect match data from North America, Europe West and Singapore. I store it in SQLite and publish summaries that the React app can load without querying the game API. Players can compare two lineups and see which champions and items they can keep.</p>
       <h3>Why I Changed The Rankings</h3>
-      <p>In a <a href="https://github.com/buinguyenbaokhanh/hexcall/commit/2afa08361cd82df98049b4282a6f069611756873" target="_blank" rel="noopener">test that combined two patches</a>, 23 of 63 units landed in the wrong tier. I kept the rankings separate by patch. I also fixed a <a href="https://github.com/buinguyenbaokhanh/hexcall/commit/0776f29f183ef8c683aececbc6327b19bca128eb" target="_blank" rel="noopener">regional routing error</a> that excluded Southeast Asian matches.</p>
+      <p>In a <a href="https://github.com/buinguyenbaokhanh/hexcall/commit/2afa08361cd82df98049b4282a6f069611756873" target="_blank" rel="noopener">test that combined two patches</a>, 23 of 63 units changed tier. I kept the rankings separate by patch. I also fixed a <a href="https://github.com/buinguyenbaokhanh/hexcall/commit/0776f29f183ef8c683aececbc6327b19bca128eb" target="_blank" rel="noopener">regional routing error</a> that excluded Southeast Asian matches.</p>
       <p>The <a href="https://github.com/buinguyenbaokhanh/hexcall/blob/a1cfcb511fdf08fd59f9f82f88aadb4f618dd169/data/manifest.json" target="_blank" rel="noopener">patch 19.1 snapshot from 16 Dec 2026</a> covers 129,016 player boards across 3 regions and 102 ranked lineups. Each lineup needed at least 200 boards to qualify. The live totals change with each update.</p>
       <h3>Reducing The Cost Of An AI Query</h3>
       <p>I built a chat prototype with 7 tools for retrieving game data. By limiting conversation history and fetching only the records needed to answer each question, I reduced the estimated model cost from about US$0.50 to under US$0.04 per query. Actual costs vary with the prompt and response length.</p>
+      <h3>Did The Rankings Hold Up?</h3>
+      <p>On 17 December 2026, HexCall ranked 11 lineups. Nine appeared in the daily data on both 18 and 19 December, covering 5,566 later player outcomes. For each pair, I checked which lineup went on to finish higher on average.</p>
+      <table>
+        <caption>Agreement With Later Results</caption>
+        <thead><tr><th scope="col">17 December Measure</th><th scope="col">Pairs Matched</th></tr></thead>
+        <tbody><tr><th scope="row">Average placement</th><td>35 of 36</td></tr><tr><th scope="row">Popularity</th><td>21 of 36</td></tr></tbody>
+      </table>
+      <p class="note">This small check measures stability. It cannot tell us whether following a recommendation helped a player win. Pairs share lineups, players can appear more than once and the daily sample favours popular lineups.</p>
+      <p class="note">The <a href="https://github.com/buinguyenbaokhanh/buinguyenbaokhanh.github.io/blob/main/research/hexcall_check.py" target="_blank" rel="noopener">Python analysis</a> matches lineups by trait and carry, then weights each day’s placement by its sample size. It links to both published datasets.</p>
       <div class="case-actions"><a class="button action" href="https://buinguyenbaokhanh.github.io/hexcall/" target="_blank" rel="noopener">Open HexCall</a><a class="subtle-link" href="https://github.com/buinguyenbaokhanh/hexcall" target="_blank" rel="noopener">Source Code</a></div>
     </div>
   </dialog>
