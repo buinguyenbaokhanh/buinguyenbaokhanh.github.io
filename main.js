@@ -1,5 +1,6 @@
 const menu = document.querySelector('#menu');
 const navigation = document.querySelector('#navigation');
+const resumes = document.querySelector('.resume-picker');
 function toggleMenu(state) {
   menu.setAttribute('aria-expanded', String(state));
   menu.setAttribute('aria-label', state ? 'Close Menu' : 'Open Menu');
@@ -8,8 +9,13 @@ function toggleMenu(state) {
 menu.addEventListener('click', () => toggleMenu(!navigation.classList.contains('open')));
 document.addEventListener('click', e => {
   if (!menu.contains(e.target)) toggleMenu(false);
+  if (!resumes.contains(e.target) || e.target.closest('.resume-options a')) resumes.open = false;
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && resumes.open) {
+    resumes.open = false;
+    resumes.querySelector('summary').focus();
+  }
   if (e.key === 'Escape' && navigation.classList.contains('open')) {
     toggleMenu(false);
     menu.focus();
@@ -17,6 +23,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('focusin', e => {
   if (!e.target.closest('.site-header')) toggleMenu(false);
+  if (!resumes.contains(e.target)) resumes.open = false;
 });
 matchMedia('(max-width: 900px)').addEventListener('change', () => toggleMenu(false));
 const viewer = document.querySelector('#viewer');

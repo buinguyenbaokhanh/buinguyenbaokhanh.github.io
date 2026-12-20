@@ -14,8 +14,8 @@
   <meta property="og:image:alt" content="Khanh Bui">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/DMSans_700Bold.woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=float1">
-  <script defer src="main.js?v=titles1"></script>
+  <link rel="stylesheet" href="style.css?v=resumes1">
+  <script defer src="main.js?v=resumes1"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,6 +27,7 @@
     <symbol id="file" viewBox="0 0 24 24">
       <path d="M13.5 2.2H6.8a2.4 2.4 0 0 0-2.4 2.4v14.8a2.4 2.4 0 0 0 2.4 2.4h10.4a2.4 2.4 0 0 0 2.4-2.4V8.3z"/><path d="M13.3 2.5v5.9h5.9M8.4 12.4h7.2m-7.2 4h5.4"/>
     </symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="in" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.1 1.2h17.8a1.9 1.9 0 0 1 1.9 1.9v17.8a1.9 1.9 0 0 1-1.9 1.9H3.1a1.9 1.9 0 0 1-1.9-1.9V3.1a1.9 1.9 0 0 1 1.9-1.9Zm1.35 8.15h3.21v10.24H4.45zm1.6-5.1a1.86 1.86 0 1 0 0 3.72 1.86 1.86 0 0 0 0-3.72ZM9.7 19.59h3.18v-5.05c0-1.33.25-2.62 1.93-2.62 1.66 0 1.68 1.54 1.68 2.71v4.96h3.18v-5.65c0-2.78-.59-4.84-3.8-4.84-1.54 0-2.6.84-3.02 1.66h-.04V9.35H9.7z"/>
     </symbol>
@@ -47,7 +48,13 @@
         <a href="#beyond">Beyond Work</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="button resume" href="Bui_Nguyen_Bao_Khanh_CV.pdf?v=20261219" target="_blank" rel="noopener" aria-label="View Résumé, PDF"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Résumé</a>
+      <details class="resume-picker">
+        <summary class="button resume"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Résumés</summary>
+        <div class="resume-options">
+          <a href="Bui_Nguyen_Bao_Khanh_Banking_Investment_CV.pdf" target="_blank" rel="noopener" aria-label="View Banking &amp; Investment Résumé (PDF, opens in a new tab)">Banking &amp; Investment <span>PDF</span></a>
+          <a href="Bui_Nguyen_Bao_Khanh_Data_Technology_CV.pdf" target="_blank" rel="noopener" aria-label="View Data &amp; Technology Résumé (PDF, opens in a new tab)">Data &amp; Technology <span>PDF</span></a>
+        </div>
+      </details>
       <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open Menu"><span></span><span></span></button>
     </div>
   </header>
@@ -248,7 +255,11 @@
           <button id="copy-email" aria-label="Copy Email Address" type="button" title="Copy Email Address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
           <span role="status" id="copy-status"></span>
         </div>
-        <div class="text-links"><a href="https://www.linkedin.com/in/bui-nguyen-bao-khanh/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/buinguyenbaokhanh" target="_blank" rel="noopener">GitHub</a><a href="Bui_Nguyen_Bao_Khanh_CV.pdf?v=20261219" download>Download Résumé</a></div>
+        <div class="text-links"><a href="https://www.linkedin.com/in/bui-nguyen-bao-khanh/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/buinguyenbaokhanh" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="resume-downloads">
+          <a class="button" href="Bui_Nguyen_Bao_Khanh_Banking_Investment_CV.pdf" download aria-label="Download Banking &amp; Investment CV (PDF)"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Banking &amp; Investment CV</a>
+          <a class="button" href="Bui_Nguyen_Bao_Khanh_Data_Technology_CV.pdf" download aria-label="Download Data &amp; Technology CV (PDF)"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Data &amp; Technology CV</a>
+        </div>
       </div>
     </section>
   </main>
