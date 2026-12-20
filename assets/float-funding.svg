@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Float · Peak Funding Mix</title>
+  <desc id="desc">The simulated distributor uses 96.8% of a S$750,000 credit limit. At the peak, revolving credit accounts for S$421,501.29 and trade loans for S$304,161.26.</desc>
+  <rect width="1200" height="600" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#17243f">
+    <g transform="translate(62 44) scale(2)">
+      <rect width="36" height="36" rx="10" fill="#365ce5"/>
+      <path d="M7 14c7 1 10-7 22-5l-2 5C17 12 15 21 6 19Z" fill="#fff"/>
+      <path d="M8 22c8 1 10-7 19-5l-2 5c-7-1-9 6-18 5Z" fill="#a7d9ff"/>
+    </g>
+    <text x="154" y="102" font-size="63" font-weight="bold" letter-spacing="-2">Float</text>
+    <text x="1138" y="96" font-size="44" text-anchor="end" font-weight="bold" letter-spacing="-1">Peak Funding Mix</text>
+    <path d="M62 156h1076" stroke="#dce3ef" stroke-width="3"/>
+    <g fill="none" stroke-width="40" transform="translate(289 376) rotate(-90)">
+      <circle r="161" stroke="#11ad98"/>
+      <circle r="161" pathLength="100" stroke-dasharray="58.085 100" stroke="#365ce5"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="289" y="376" font-size="66" font-weight="bold" letter-spacing="-2">96.8%</text>
+      <text x="289" y="428" font-size="35" fill="#566783">Credit Used</text>
+    </g>
+    <rect x="592" y="221" width="34" height="34" rx="8" fill="#365ce5"/>
+    <rect x="592" y="407" width="34" height="34" rx="8" fill="#11ad98"/>
+    <g font-size="42" fill="#465673">
+      <text x="649" y="253">Revolving Credit</text>
+      <text x="649" y="439">Trade Loans</text>
+    </g>
+    <g font-weight="bold" font-size="58" letter-spacing="-1.2">
+      <text x="591" y="326">S$421,501.29</text>
+      <text x="591" y="512">S$304,161.26</text>
+    </g>
+  </g>
+</svg>

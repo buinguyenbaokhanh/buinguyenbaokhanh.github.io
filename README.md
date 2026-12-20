@@ -6,6 +6,7 @@ I study Data Science & Analytics and Quantitative Finance at the National Univer
 
 ## Selected projects
 
+- [Float](https://buinguyenbaokhanh.github.io/float/) uses linear programming to find the lowest-cost mix of trade loans and revolving credit for a simulated distributor. [Read the case study](https://buinguyenbaokhanh.github.io/#float-study).
 - [HexCall](https://buinguyenbaokhanh.github.io/#hexcall) helps Teamfight Tactics players compare lineups based on the items and champions they already have.
 - [Momentum research](https://buinguyenbaokhanh.github.io/#momentum) tests how trading costs and rebalancing frequency affect a long–short equity strategy.
 - [Sequence classification](https://buinguyenbaokhanh.github.io/#classification) compares four machine learning models from a team project at NUS.

@@ -239,7 +239,7 @@ thead th{font-family:DM,Arial,sans-serif;font-weight:700}
   .status{font-size:.84rem;gap:.55rem;flex-wrap:wrap}
   .project-grid{grid-template-columns:1fr;gap:2.5rem}
   .project{display:grid;grid-template-columns:42% 1fr;gap:0 1.65rem;align-items:start}
-  .project-cover{grid-column:1;grid-row:1/5}
+  .project>.project-cover{grid-column:1;grid-row:1/5}
   .project-caption{margin:0 0 .75rem}
   .metrics{margin-top:1rem;padding:.63rem 0}
   .metrics dd{font-size:1.38rem}

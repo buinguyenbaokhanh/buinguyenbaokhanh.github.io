@@ -14,7 +14,7 @@
   <meta property="og:image:alt" content="Khanh Bui">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/DMSans_700Bold.woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=titles1">
+  <link rel="stylesheet" href="style.css?v=float1">
   <script defer src="main.js?v=titles1"></script>
 </head>
 <body id="top">
@@ -79,6 +79,19 @@
         <h2 id="project-heading">Selected Projects</h2>
         <a class="subtle-link" href="https://github.com/buinguyenbaokhanh?tab=repositories" rel="noopener" target="_blank">All Repositories</a>
       </div>
+      <article id="float" class="credit-feature" aria-labelledby="float-title">
+        <a class="project-cover" href="float/" aria-label="Open the live Float dashboard">
+          <img src="assets/float-funding.svg" width="1200" height="600" alt="At peak borrowing, the distributor used 96.8% of its credit limit, with S$421,501.29 in revolving credit and S$304,161.26 in trade loans.">
+        </a>
+        <div>
+          <div class="project-caption">
+            <h3 id="float-title"><a href="float/">Float</a></h3>
+            <p class="tools"><span>Trade Finance · Python · Linear Programming</span><span><time datetime="2026-12">Dec 2026</time></span></p>
+          </div>
+          <p><strong>Can a distributor accept a S$1.3 million order and still make payroll?</strong> I built Float to find the cheapest mix of trade loans and revolving credit. In my simulation, the distributor kept S$100,000 in reserve even when the buyer paid 30 days late.</p>
+          <div class="text-links"><a href="float/">Open Live Dashboard</a><a href="#float-study" aria-haspopup="dialog" aria-controls="float-study" aria-label="Read the Float case study">Read Case Study</a></div>
+        </div>
+      </article>
       <article class="credit-feature" aria-labelledby="credit-title">
         <a class="project-cover" href="credit/" aria-label="Open The Interactive Credit Stress Test">
           <img src="credit/coverage.svg?v=titles1" width="1200" height="600" alt="Interest coverage in the stress case reaches 7.51 times at Coca-Cola and 5.56 times at PepsiCo.">
@@ -240,6 +253,34 @@
     </section>
   </main>
   <footer class="wrap"><span>© 2026 Bui Nguyen Bao Khanh</span><a href="#top">Back To Top</a></footer>
+  <dialog id="float-study" aria-labelledby="float-heading">
+    <div class="dialog-top">
+      <div>
+        <h2 id="float-heading">Float</h2>
+        <p class="study-date"><time datetime="2026-12">Dec 2026</time> · Trade Finance Optimisation</p>
+      </div>
+      <button type="button" class="dismiss" aria-label="Close Case Study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="case">
+      <p class="lead">I modelled a Singapore distributor that pays US$800,000 on day 30 and collects S$1.3 million on day 90. At S$1.35 per US dollar, the order leaves S$220,000 before financing costs. The challenge is paying the bills in between.</p>
+      <h3>How I Modelled The Cash Flows</h3>
+      <p>I built a daily cash ledger in Python and used linear programming to minimise interest and fees. Trade loans and revolving credit share one limit. I then replayed every payment to check that cash stayed at or above the S$100,000 reserve and all debt was repaid.</p>
+      <h3>What A Late Payment Changes</h3>
+      <p>With S$750,000 in credit, the revolving line alone was cheapest for an on-time payment. When I delayed collection by 30 days, adding trade loans saved S$151.71 compared with relying on the revolving line alone.</p>
+      <table>
+        <caption>Simulated Financing Costs</caption>
+        <thead><tr><th scope="col">Payment</th><th scope="col">Revolver Only</th><th scope="col">Optimised</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Day 90</th><td>S$5,759.05</td><td>S$5,759.05</td></tr>
+          <tr><th scope="row">Day 120</th><td>S$7,528.35</td><td>S$7,376.64</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The model assumes the distributor knows the payment date when arranging financing.</p>
+      <h3>When The Credit Limit Falls Short</h3>
+      <p>Under the <strong>Original Credit Limit</strong> preset, S$700,000 in credit covered 97 of 100 lots. A customer deposit of S$25,595.17 on the supplier payment date made all 100 lots possible. Float deducts the deposit from the final receipt so total revenue stays the same.</p>
+      <div class="case-actions"><a class="button action" href="float/">Open Live Dashboard</a></div>
+    </div>
+  </dialog>
   <dialog id="hexcall" aria-labelledby="hex-heading">
     <div class="dialog-top">
       <div>
